@@ -9,8 +9,8 @@ android {
         applicationId = "ro.trom.porumbel"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.2.0-alpha.4"
+        versionCode = 6
+        versionName = "0.2.0-alpha.5"
     }
     signingConfigs {
         create("ci") {
