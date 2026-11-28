@@ -1,5 +1,7 @@
 # PORUMBEL
 
+<p align="center"><img src="docs/img/panel-ro.png" alt="PORUMBEL panel" width="320"></p>
+
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
 Un porumbel-curier pentru scanările tale: duce pozele făcute cu **Open Camera** de pe telefon în

@@ -1,5 +1,7 @@
 # PORUMBEL
 
+<p align="center"><img src="docs/img/panel-es.png" alt="PORUMBEL panel" width="320"></p>
+
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
 *Una paloma mensajera para sus escaneos.*

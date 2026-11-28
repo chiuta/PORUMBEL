@@ -1,5 +1,7 @@
 # PORUMBEL
 
+<p align="center"><img src="docs/img/panel-fr.png" alt="PORUMBEL panel" width="320"></p>
+
 [English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
 *Un pigeon voyageur pour vos scans.*
