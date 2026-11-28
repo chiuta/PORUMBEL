@@ -9,4 +9,5 @@
     <string name="bad_token">Token rejected; pair again</string>
     <string name="bad_link">Invalid pairing link</string>
     <string name="start">Start</string>
+    <string name="need_photos">Photo access is needed to upload pictures</string>
 </resources>

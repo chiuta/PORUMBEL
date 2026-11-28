@@ -9,4 +9,5 @@
     <string name="bad_token">Jeton refusé ; réassociez</string>
     <string name="bad_link">Lien d\'association invalide</string>
     <string name="start">Démarrer</string>
+    <string name="need_photos">L'accès aux photos est nécessaire pour les envoyer</string>
 </resources>

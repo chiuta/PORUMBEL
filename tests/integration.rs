@@ -433,3 +433,40 @@ fn watched_folder_copy_and_move() {
     assert!(sync.join("IMG_20250101_000000.jpg").exists());
     let _ = fs::remove_dir_all(root);
 }
+
+#[test]
+fn proof_endpoint_shows_knowledge_of_the_token_without_leaking_it() {
+    let dir = tmpdir("proof");
+    let (hub, a) = start_server(cfg(&dir));
+    let get = |p: &str| {
+        http(
+            a,
+            format!("GET {p} HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n").as_bytes(),
+        )
+    };
+    let n = "00112233445566778899aabbccddeeff";
+    let (code, _, body) = get(&format!("/api/proof?n={n}"));
+    assert_eq!(code, 200);
+    let want = util::hex(&util::hmac_sha256(
+        b"s3cret-token",
+        format!("porumbel-proof|{}|{n}", hub.id).as_bytes(),
+    ));
+    assert_eq!(String::from_utf8_lossy(&body).trim(), want);
+    assert!(!String::from_utf8_lossy(&body).contains("s3cret"));
+    // different nonce, different proof
+    let (_, _, b2) = get("/api/proof?n=ffffffffffffffff");
+    assert_ne!(b2, body);
+    // bad or missing nonces are refused
+    assert_eq!(get("/api/proof").0, 400);
+    assert_eq!(get("/api/proof?n=zz").0, 400);
+    assert_eq!(get(&format!("/api/proof?n={}", "a".repeat(65))).0, 400);
+    // an empty token never answers a proof
+    let mut c = cfg(&tmpdir("proof2"));
+    c.token = String::new();
+    let (_, a2) = start_server(c);
+    let (code, _, _) = http(
+        a2,
+        b"GET /api/proof?n=0123456789abcdef HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n",
+    );
+    assert_eq!(code, 400);
+}

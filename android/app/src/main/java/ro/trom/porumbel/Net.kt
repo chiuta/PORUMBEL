@@ -33,6 +33,19 @@ object Net {
         } catch (e: Exception) { return null } finally { lock.release() }
     }
 
+    /** Does the server at host:port really know our token? Asked before any secret leaves the phone. */
+    fun genuine(host: String, port: Int, id: String, token: String): Boolean {
+        val nonce = java.security.SecureRandom().let { r -> ByteArray(16).also { r.nextBytes(it) } }
+            .joinToString("") { "%02x".format(it) }
+        return try {
+            val c = URL("http://$host:$port/api/proof?n=$nonce").openConnection() as HttpURLConnection
+            try {
+                c.connectTimeout = 3000; c.readTimeout = 3000
+                c.responseCode == 200 && Logic.sameText(c.inputStream.bufferedReader().readText().trim(), Logic.proof(token, id, nonce))
+            } finally { c.disconnect() }
+        } catch (e: Exception) { false }
+    }
+
     /** 201 = stored, 204 = duplicate (both count as done). */
     fun put(host: String, port: Int, token: String, name: String, size: Long, body: InputStream): Int {
         val c = URL("http://$host:$port/api/upload/${Logic.encodeName(name)}").openConnection() as HttpURLConnection

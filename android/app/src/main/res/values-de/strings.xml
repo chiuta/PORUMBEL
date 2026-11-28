@@ -9,4 +9,5 @@
     <string name="bad_token">Token abgelehnt; erneut koppeln</string>
     <string name="bad_link">Ungültiger Kopplungslink</string>
     <string name="start">Starten</string>
+    <string name="need_photos">Für den Upload wird Zugriff auf die Fotos benötigt</string>
 </resources>

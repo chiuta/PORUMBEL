@@ -34,10 +34,17 @@ class MainActivity : Activity() {
     }
 
     private fun go() {
-        requestPermissions(arrayOf(Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.POST_NOTIFICATIONS), 1)
+        val p = if (android.os.Build.VERSION.SDK_INT >= 33)
+            arrayOf(Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.POST_NOTIFICATIONS)
+        else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+        requestPermissions(p, 1)
     }
 
     override fun onRequestPermissionsResult(c: Int, p: Array<out String>, r: IntArray) {
+        val photos = p.indices.firstOrNull { p[it] == Manifest.permission.READ_MEDIA_IMAGES || p[it] == Manifest.permission.READ_EXTERNAL_STORAGE }
+        if (photos != null && r.getOrNull(photos) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            info.setText(R.string.need_photos); return
+        }
         if (store.paired) startForegroundService(Intent(this, SyncService::class.java))
         refresh()
     }

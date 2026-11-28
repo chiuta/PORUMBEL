@@ -9,4 +9,5 @@
     <string name="bad_token">A token elutasítva; párosítsd újra</string>
     <string name="bad_link">Érvénytelen párosítási link</string>
     <string name="start">Indítás</string>
+    <string name="need_photos">A feltöltéshez hozzáférés kell a fotókhoz</string>
 </resources>

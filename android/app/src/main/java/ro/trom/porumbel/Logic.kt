@@ -38,6 +38,17 @@ object Logic {
         return !n.startsWith(".") && (n.endsWith(".jpg") || n.endsWith(".jpeg") || n.endsWith(".png") || n.endsWith(".dng") || n.endsWith(".webp"))
     }
 
+    /** What a genuine PORUMBEL server answers to /api/proof?n=<nonce>. */
+    fun proof(token: String, id: String, nonce: String): String {
+        val mac = javax.crypto.Mac.getInstance("HmacSHA256")
+        mac.init(javax.crypto.spec.SecretKeySpec(token.toByteArray(Charsets.UTF_8), "HmacSHA256"))
+        return mac.doFinal("porumbel-proof|$id|${nonce.lowercase()}".toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+    }
+
+    fun sameText(a: String, b: String): Boolean =
+        java.security.MessageDigest.isEqual(a.toByteArray(), b.toByteArray())
+
     fun encodeName(name: String): String =
         java.net.URLEncoder.encode(name, "UTF-8").replace("+", "%20")
 }

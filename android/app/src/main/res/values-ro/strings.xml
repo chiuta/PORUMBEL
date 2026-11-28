@@ -9,4 +9,5 @@
     <string name="bad_token">Token respins; asociază din nou</string>
     <string name="bad_link">Link de asociere invalid</string>
     <string name="start">Pornește</string>
+    <string name="need_photos">Este nevoie de acces la poze pentru a le trimite</string>
 </resources>

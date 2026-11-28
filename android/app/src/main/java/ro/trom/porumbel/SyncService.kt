@@ -18,6 +18,7 @@ class SyncService : Service() {
     private lateinit var store: Store
     private lateinit var ht: HandlerThread
     @Volatile private var busy = false
+    @Volatile private var retry = false
     private var again = false
 
     override fun onBind(i: Intent?): IBinder? = null
@@ -58,7 +59,17 @@ class SyncService : Service() {
 
     private fun kick() {
         synchronized(this) { if (busy) { again = true; return }; busy = true }
-        thread { try { do { again = false; pass() ; if (again) Thread.sleep(500) } while (again) } finally { busy = false } }
+        thread {
+            try {
+                do {
+                    again = false; retry = false
+                    try { pass() } catch (e: SecurityException) { show(getString(R.string.need_photos)) }
+                    if (again) Thread.sleep(500)
+                } while (again)
+            } finally { busy = false }
+            // computer was unreachable: look again in a minute (photos taken while it was off)
+            if (retry) Handler(mainLooper).postDelayed({ kick() }, 60_000)
+        }
     }
 
     private fun pass() {
@@ -77,6 +88,7 @@ class SyncService : Service() {
             var done = false
             for (attempt in 0..1) {
                 val target = target(attempt == 1) ?: continue
+                if (!Net.genuine(target.first, target.second, store.id, store.token)) { store.host = ""; continue }
                 try {
                     val code = contentResolver.openInputStream(uri)!!.use { Net.put(target.first, target.second, store.token, name, size, it) }
                     if (code == 201 || code == 204) { done = true; break }
@@ -84,7 +96,7 @@ class SyncService : Service() {
                     if (code in 400..499) { done = true; break } // rejected for good (not an image): do not loop forever
                 } catch (e: Exception) { /* network: try discovery next */ }
             }
-            if (!done) { show(getString(R.string.offline)); return }
+            if (!done) { show(getString(R.string.offline)); retry = true; return }
             store.lastId = id; sent++
             show(getString(R.string.sent, sent))
         }

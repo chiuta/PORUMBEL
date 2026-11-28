@@ -483,6 +483,22 @@ fn route(
 ) -> io::Result<bool> {
     let m = req.method.as_str();
     let mutating_api = m == "POST";
+    // Proof that this server knows the token (the phone checks it before sending anything).
+    if m == "GET" && req.path == "/api/proof" {
+        let n = req.query.get("n").map(|s| s.as_str()).unwrap_or("");
+        let ok = (8..=64).contains(&n.len()) && n.bytes().all(|b| b.is_ascii_hexdigit());
+        let r = if ok && !hub.cfg.token.is_empty() {
+            let msg = format!("porumbel-proof|{}|{}", hub.id, n.to_ascii_lowercase());
+            text(
+                200,
+                &util::hex(&util::hmac_sha256(hub.cfg.token.as_bytes(), msg.as_bytes())),
+            )
+        } else {
+            text(400, "bad nonce")
+        };
+        send(stream, r, false, false, false)?;
+        return Ok(false);
+    }
     if !authed(hub, req, !mutating_api) {
         std::thread::sleep(Duration::from_millis(400)); // slows down guessing
         let mut r = text(401, "token required");

@@ -9,4 +9,5 @@
     <string name="bad_token">Token recusado; emparelhe de novo</string>
     <string name="bad_link">Ligação de emparelhamento inválida</string>
     <string name="start">Iniciar</string>
+    <string name="need_photos">É preciso acesso às fotos para as enviar</string>
 </resources>

@@ -22,4 +22,13 @@ class LogicTest {
         assertTrue(Logic.isPhoto("IMG_1.JPG")); assertFalse(Logic.isPhoto(".pending-1.jpg")); assertFalse(Logic.isPhoto("a.mp4"))
     }
     @Test fun encode() { assertEquals("a%20b.jpg", Logic.encodeName("a b.jpg")) }
+    @Test fun proofMatchesRust() {
+        // RFC 4231 style check of the HMAC itself
+        val mac = javax.crypto.Mac.getInstance("HmacSHA256")
+        mac.init(javax.crypto.spec.SecretKeySpec("Jefe".toByteArray(), "HmacSHA256"))
+        val h = mac.doFinal("what do ya want for nothing?".toByteArray()).joinToString("") { "%02x".format(it) }
+        assertEquals("5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843", h)
+        assertEquals(64, Logic.proof("t", "abcd1234", "00ff00ff00ff00ff").length)
+        assertNotEquals(Logic.proof("t", "abcd1234", "00ff00ff00ff00ff"), Logic.proof("u", "abcd1234", "00ff00ff00ff00ff"))
+    }
 }

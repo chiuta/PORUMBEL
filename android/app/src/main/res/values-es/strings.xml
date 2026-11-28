@@ -9,4 +9,5 @@
     <string name="bad_token">Token rechazado; vuelve a emparejar</string>
     <string name="bad_link">Enlace de emparejamiento no válido</string>
     <string name="start">Iniciar</string>
+    <string name="need_photos">Se necesita acceso a las fotos para enviarlas</string>
 </resources>
