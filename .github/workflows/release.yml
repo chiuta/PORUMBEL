@@ -157,7 +157,7 @@ jobs:
         run: |
           apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
           "$apksigner" verify --print-certs PORUMBEL-android.apk | tee certs.txt
-          sha=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' certs.txt | head -1)
+          sha=$(sed -n 's/^.*Signer[^:]*: certificate SHA-256 digest: //p' certs.txt | head -1)
           [ -n "$sha" ] || { echo "could not read the certificate fingerprint"; exit 1; }
           if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then who="your own key (from the repository secrets)"
           else who="a TEMPORARY key: a later version cannot be installed over this one"; fi
