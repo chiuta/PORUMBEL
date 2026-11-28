@@ -16,3 +16,14 @@ Binaries and the GitHub release come from `.github/workflows/release.yml`; nothi
 
 A tag with a dash (`-alpha.1`, `-rc.1`) is published as a pre-release. Before tagging: CI on `main`
 is green, `Cargo.toml` has the version, `cargo test` passes locally.
+
+## Releases (automatic)
+
+Raise `version` in `Cargo.toml` (and run `python3 -I scripts/sync-version.py`), then push to `main`. If
+`v<version>` has no Release yet, the *Release* workflow builds every platform plus the Android APK and creates the
+tag and the Release by itself (tags containing a dash are pre-releases). No local `git push` of a tag is needed.
+
+Android signing: add the secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KS_PASS`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASS`
+(`keytool -genkeypair -keystore porumbel.jks -alias porumbel -keyalg RSA -keysize 4096 -validity 10000`, then
+`base64 -w0 porumbel.jks`). Without them the APK is signed with a temporary key, so a later version cannot be
+installed over it.

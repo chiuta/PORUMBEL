@@ -9,10 +9,26 @@ android {
         applicationId = "ro.trom.porumbel"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.2.0-alpha.3"
+        versionCode = 5
+        versionName = "0.2.0-alpha.4"
     }
-    buildTypes { release { isMinifyEnabled = false } }
+    signingConfigs {
+        create("ci") {
+            val ks = System.getenv("PORUMBEL_KS")
+            if (ks != null) {
+                storeFile = file(ks)
+                storePassword = System.getenv("PORUMBEL_KS_PASS")
+                keyAlias = System.getenv("PORUMBEL_KEY_ALIAS")
+                keyPassword = System.getenv("PORUMBEL_KEY_PASS")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            if (System.getenv("PORUMBEL_KS") != null) signingConfig = signingConfigs.getByName("ci")
+        }
+    }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
 }

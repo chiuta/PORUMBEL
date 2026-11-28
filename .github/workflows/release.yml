@@ -3,8 +3,11 @@ name: Release
 # Tags containing a dash (alpha, beta, rc) are published as pre-releases.
 # Without a local git: Actions → Release → "Run workflow" → type the tag (e.g. v0.1.0-alpha.1);
 # the tag is then created on the chosen branch by the release step.
+# Push to main: if v<Cargo.toml version> has no Release yet, the workflow builds everything and
+# creates the tag and the Release by itself (no local `git push` of a tag needed).
 on:
   push:
+    branches: [main]
     tags: ["v*"]
   workflow_dispatch:
     inputs:
@@ -12,12 +15,35 @@ on:
         description: "Release tag, e.g. v0.1.0-alpha.1 (created on the selected branch)"
         required: true
         type: string
-env:
-  TAG: ${{ inputs.tag || github.ref_name }}
 permissions:
   contents: write
 jobs:
+  check:
+    runs-on: ubuntu-26.04
+    outputs:
+      tag: ${{ steps.t.outputs.tag }}
+      go: ${{ steps.t.outputs.go }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: t
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then tag="$INPUT_TAG"
+          elif [ "${GITHUB_REF_TYPE}" = tag ]; then tag="$GITHUB_REF_NAME"
+          else tag="v$(sed -n 's/^version *= *"\(.*\)"/\1/p' Cargo.toml | head -1)"; fi
+          go=true
+          if [ "${GITHUB_REF_TYPE}" = branch ] && [ -z "$INPUT_TAG" ] \
+             && gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $tag already exists - nothing to do."; go=false
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"; echo "go=$go" >> "$GITHUB_OUTPUT"
   build:
+    needs: check
+    if: ${{ needs.check.outputs.go == 'true' }}
+    env:
+      TAG: ${{ needs.check.outputs.tag }}
     strategy:
       fail-fast: false
       matrix:
@@ -89,6 +115,10 @@ jobs:
             porumbel-*.zip
           if-no-files-found: error
   apk:
+    needs: check
+    if: ${{ needs.check.outputs.go == 'true' }}
+    env:
+      TAG: ${{ needs.check.outputs.tag }}
     runs-on: ubuntu-26.04
     continue-on-error: true
     steps:
@@ -97,20 +127,42 @@ jobs:
         with: { distribution: temurin, java-version: '21' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.10.2' }
-      - name: Build the APK (debug-signed)
+      - name: Signing key (yours from the secrets, otherwise a temporary one)
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KS_PASS }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/porumbel.jks"
+          else
+            KS_PASS=$(head -c 18 /dev/urandom | base64 | tr -d '/+=')
+            KEY_ALIAS=porumbel; KEY_PASS="$KS_PASS"
+            keytool -genkeypair -keystore "$RUNNER_TEMP/porumbel.jks" -alias porumbel -keyalg RSA -keysize 3072 \
+              -validity 10000 -storepass "$KS_PASS" -keypass "$KEY_PASS" -dname "CN=PORUMBEL temporary key"
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: the APK uses a temporary key (updates over it will not install)."
+          fi
+          {
+            echo "PORUMBEL_KS=$RUNNER_TEMP/porumbel.jks"; echo "PORUMBEL_KS_PASS=$KS_PASS"
+            echo "PORUMBEL_KEY_ALIAS=$KEY_ALIAS"; echo "PORUMBEL_KEY_PASS=$KEY_PASS"
+          } >> "$GITHUB_ENV"
+      - name: Build the signed APK
         working-directory: android
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
-          gradle --no-daemon test assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk "../porumbel-${TAG}-android.apk"
+          gradle --no-daemon test assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "../PORUMBEL-android.apk"
       - uses: actions/upload-artifact@v5
         with:
           name: android
-          path: porumbel-*-android.apk
+          path: PORUMBEL-android.apk
           if-no-files-found: error
   release:
-    needs: [build, apk]
+    needs: [check, build, apk]
     if: ${{ !cancelled() && needs.build.result == 'success' }}
+    env:
+      TAG: ${{ needs.check.outputs.tag }}
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/download-artifact@v5
