@@ -23,7 +23,12 @@ fn flag_value(args: &[String], name: &str) -> Option<String> {
 }
 
 fn main() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
+    // started by the logon task: no console window (Windows); a no-op elsewhere
+    if args.iter().any(|a| a == "--background") {
+        args.retain(|a| a != "--background");
+        porumbel::install::detach_console();
+    }
     let path = config::config_path(flag_value(&args, "--config").as_deref());
     let mut cfg = Config::default();
 
@@ -63,6 +68,20 @@ fn main() {
         }
         Cmd::Version => {
             println!("porumbel {}", env!("CARGO_PKG_VERSION"));
+            return;
+        }
+        Cmd::Install => {
+            match porumbel::install::install(&path) {
+                Ok(m) => println!("{m}"),
+                Err(e) => fail(&e),
+            }
+            return;
+        }
+        Cmd::Uninstall => {
+            match porumbel::install::uninstall() {
+                Ok(m) => println!("{m}"),
+                Err(e) => fail(&e),
+            }
             return;
         }
         Cmd::Init => {
@@ -130,6 +149,7 @@ fn main() {
             Ok(addr) => hub.log(format!("server listening on {addr}")),
             Err(e) => fail(&format!("cannot listen on {}:{}: {e}", cfg.bind, cfg.port)),
         }
+        porumbel::discover::start(hub.clone());
     }
     if cfg.adb {
         let h = hub.clone();
@@ -158,9 +178,14 @@ fn main() {
         fail("nothing to do: enable the server, --adb or --watch DIR");
     }
 
-    // main loop: close idle sessions and hand them to LegatorOCR
+    // main loop: close idle sessions and hand them to LegatorOCR; once an hour, archive old ones
+    let mut last_cleanup = std::time::Instant::now() - Duration::from_secs(3600);
     loop {
         std::thread::sleep(Duration::from_secs(1));
+        if cfg.cleanup_days > 0 && last_cleanup.elapsed() >= Duration::from_secs(3600) {
+            last_cleanup = std::time::Instant::now();
+            hub.archive_old(cfg.cleanup_days);
+        }
         if let Some(name) = hub.tick() {
             if let Err(e) = porumbel::open_named(&hub, &name) {
                 eprintln!("porumbel: {e}");

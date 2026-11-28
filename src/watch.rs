@@ -97,7 +97,15 @@ pub fn pass(hub: &Hub, dir: &Path, prev: &mut Seen) {
                     }
                 }
             }
-            Err(e) => hub.log(format!("watch: {name}: {e}")),
+            Err(e) => {
+                hub.log(format!("watch: {name}: {e}"));
+                if e.starts_with("content does not match")
+                    || e.starts_with("file type not accepted")
+                {
+                    hub.mark_seen(&name, size); // not an image: do not copy it again every scan
+                    now.remove(&p);
+                }
+            }
         }
     }
     *prev = now;

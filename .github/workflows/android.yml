@@ -1,0 +1,26 @@
+name: android
+on:
+  push: { paths: ['android/**', '.github/workflows/android.yml'] }
+  pull_request: { paths: ['android/**'] }
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - name: Unit tests
+        working-directory: android
+        run: gradle --no-daemon test
+      - name: Debug APK
+        working-directory: android
+        run: gradle --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: porumbel-android-debug
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

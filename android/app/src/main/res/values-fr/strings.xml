@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PORUMBEL</string>
+    <string name="waiting">En attente de nouvelles photos</string>
+    <string name="not_paired">Non associé. Ouvrez le panneau PORUMBEL sur l\'ordinateur et touchez le lien d\'association.</string>
+    <string name="paired">Associé. %1$s</string>
+    <string name="sent">Envoyées : %1$d</string>
+    <string name="offline">L\'ordinateur ne répond pas ; nouvel essai</string>
+    <string name="bad_token">Jeton refusé ; réassociez</string>
+    <string name="bad_link">Lien d\'association invalide</string>
+    <string name="start">Démarrer</string>
+</resources>

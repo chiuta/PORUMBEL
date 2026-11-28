@@ -78,7 +78,19 @@ pub struct Hub {
     /// serialises "is it known? pick a name, move, record" so that concurrent uploads of
     /// the same photo (or the same name) can neither duplicate nor overwrite
     ingest_lock: Mutex<()>,
+    /// last time a notification of each kind was shown (throttling)
+    notified: Mutex<HashMap<String, u64>>,
+    /// consecutive failed pulls per file name (ADB)
+    pull_fails: Mutex<HashMap<String, u32>>,
+    /// camera folder found on the phone by auto-detection
+    phone_dir_found: Mutex<Option<String>>,
+    /// random id of this installation (sent in the discovery beacon and the pairing link)
+    pub id: String,
 }
+
+const LOG_MAX: u64 = 1024 * 1024;
+/// Folder (inside the inbox) that receives archived sessions.
+pub const ARCHIVE: &str = "archive";
 
 impl Hub {
     pub fn new(mut cfg: Config) -> std::io::Result<Hub> {
@@ -119,6 +131,19 @@ impl Hub {
             inner.opened = text.lines().map(|s| s.to_string()).collect();
         }
         let port = cfg.port;
+        let id = {
+            let p = state_dir.join("id");
+            match fs::read_to_string(&p) {
+                Ok(t) if t.trim().len() == 8 && t.trim().bytes().all(|b| b.is_ascii_hexdigit()) => {
+                    t.trim().to_string()
+                }
+                _ => {
+                    let n = util::hex(&util::random_bytes(4));
+                    let _ = fs::write(&p, &n);
+                    n
+                }
+            }
+        };
         Ok(Hub {
             cfg,
             lan: util::lan_ips(),
@@ -126,6 +151,10 @@ impl Hub {
             state_dir,
             inner: Mutex::new(inner),
             ingest_lock: Mutex::new(()),
+            notified: Mutex::new(HashMap::new()),
+            phone_dir_found: Mutex::new(None),
+            pull_fails: Mutex::new(HashMap::new()),
+            id,
         })
     }
 
@@ -161,10 +190,101 @@ impl Hub {
         );
         eprintln!("{line}");
         let mut g = self.lock();
+        if self.cfg.log_file {
+            self.append_log_file(&format!(
+                "{} {}\n",
+                util::stamp_utc(util::now_unix()),
+                msg.as_ref()
+            ));
+        }
         g.log.push_back(line);
         while g.log.len() > 200 {
             g.log.pop_front();
         }
+    }
+
+    /// Append to `.porumbel/porumbel.log`; at 1 MiB the file becomes `.1`, `.1` becomes `.2`, … (3 kept).
+    /// Called with the state lock held, so lines of different threads never interleave.
+    fn append_log_file(&self, text: &str) {
+        let path = self.state_dir.join("porumbel.log");
+        if fs::metadata(&path).map(|m| m.len()).unwrap_or(0) > LOG_MAX {
+            let _ = fs::remove_file(self.state_dir.join("porumbel.log.3"));
+            for k in [2, 1] {
+                let _ = fs::rename(
+                    self.state_dir.join(format!("porumbel.log.{k}")),
+                    self.state_dir.join(format!("porumbel.log.{}", k + 1)),
+                );
+            }
+            let _ = fs::rename(&path, self.state_dir.join("porumbel.log.1"));
+        }
+        if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(&path) {
+            let _ = f.write_all(text.as_bytes());
+        }
+    }
+
+    /// Show a desktop notification unless disabled or the same `kind` was shown less than
+    /// `every` seconds ago.
+    pub fn notify(&self, kind: &str, m: crate::notify::Msg, every: u64) {
+        if !self.cfg.notify {
+            return;
+        }
+        let now = util::now_unix();
+        {
+            let mut n = self.notified.lock().unwrap_or_else(|e| e.into_inner());
+            if let Some(t) = n.get(kind) {
+                if now.saturating_sub(*t) < every {
+                    return;
+                }
+            }
+            n.insert(kind.to_string(), now);
+        }
+        let lang = crate::notify::resolve_lang(&self.cfg.lang);
+        crate::notify::send("PORUMBEL", &crate::notify::text(lang, &m));
+    }
+
+    /// Camera folder on the phone: the one found by auto-detection, else the setting.
+    pub fn phone_dir(&self) -> String {
+        if let Some(d) = self
+            .phone_dir_found
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .clone()
+        {
+            return d;
+        }
+        self.cfg.phone_dir.clone()
+    }
+
+    /// A pull of `name` failed. The third consecutive failure raises a notification with the
+    /// number of photos that are stuck.
+    pub fn pull_failed(&self, name: &str) {
+        let stuck = {
+            let mut m = self.pull_fails.lock().unwrap_or_else(|e| e.into_inner());
+            let n = m.entry(name.to_string()).or_insert(0);
+            *n += 1;
+            if *n == 3 {
+                m.values().filter(|v| **v >= 3).count()
+            } else {
+                0
+            }
+        };
+        if stuck > 0 {
+            self.notify("missing", crate::notify::Msg::Missing(stuck), 300);
+        }
+    }
+
+    pub fn pull_ok(&self, name: &str) {
+        self.pull_fails
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .remove(name);
+    }
+
+    pub fn set_phone_dir_found(&self, d: &str) {
+        *self
+            .phone_dir_found
+            .lock()
+            .unwrap_or_else(|e| e.into_inner()) = Some(d.to_string());
     }
 
     pub fn set_adb_state(&self, s: &str) {
@@ -353,6 +473,53 @@ impl Hub {
         let _ = fs::write(self.state_dir.join("opened.txt"), text);
     }
 
+    /// Move sessions that were opened, are not running, and whose newest file is older than
+    /// `days` into `archive/`. Returns the names moved. Nothing is ever deleted, and a
+    /// session that was never opened is never touched.
+    pub fn archive_old(&self, days: u64) -> Vec<String> {
+        if days == 0 {
+            return Vec::new();
+        }
+        let limit = days.saturating_mul(86_400);
+        let now = util::now_unix();
+        let mut moved = Vec::new();
+        for s in self.sessions() {
+            if !s.opened || s.current {
+                continue;
+            }
+            let dir = self.cfg.inbox.join(&s.name);
+            // newest modification inside the folder (a LegatorOCR project saved there counts)
+            let mut newest = 0u64;
+            if let Ok(rd) = fs::read_dir(&dir) {
+                for f in rd.flatten() {
+                    if let Ok(m) = f.metadata().and_then(|m| m.modified()) {
+                        if let Ok(d) = m.duration_since(std::time::UNIX_EPOCH) {
+                            newest = newest.max(d.as_secs());
+                        }
+                    }
+                }
+            }
+            if newest == 0 || now.saturating_sub(newest) < limit {
+                continue;
+            }
+            let arch = self.cfg.inbox.join(ARCHIVE);
+            if fs::create_dir_all(&arch).is_err() {
+                break;
+            }
+            let mut dest = arch.join(&s.name);
+            let mut k = 2;
+            while dest.exists() {
+                dest = arch.join(format!("{}-{k}", s.name));
+                k += 1;
+            }
+            if fs::rename(&dir, &dest).is_ok() {
+                self.log(format!("archived {} (older than {days} days)", s.name));
+                moved.push(s.name);
+            }
+        }
+        moved
+    }
+
     /// Session folders on disk, newest first.
     pub fn sessions(&self) -> Vec<SessionInfo> {
         let g = self.lock();
@@ -361,7 +528,7 @@ impl Hub {
         if let Ok(rd) = fs::read_dir(&self.cfg.inbox) {
             for e in rd.flatten() {
                 let name = e.file_name().to_string_lossy().to_string();
-                if name.starts_with('.') || !e.path().is_dir() {
+                if name.starts_with('.') || name == ARCHIVE || !e.path().is_dir() {
                     continue;
                 }
                 let count = fs::read_dir(e.path())
@@ -391,7 +558,8 @@ impl Hub {
     /// Resolve a session name from outside (panel, CLI) to a folder, only if it really is
     /// a session folder directly inside the inbox.
     pub fn session_dir(&self, name: &str) -> Option<PathBuf> {
-        if name.is_empty() || name.starts_with('.') || name.contains(['/', '\\']) {
+        if name.is_empty() || name.starts_with('.') || name == ARCHIVE || name.contains(['/', '\\'])
+        {
             return None;
         }
         let p = self.cfg.inbox.join(name);
@@ -502,6 +670,7 @@ impl Hub {
             json_str(if self.cfg.adb { &g.adb_state } else { "" })
         ));
         s.push_str(&format!("\"adb_on\":{},", self.cfg.adb));
+        s.push_str(&format!("\"id\":{},\"port\":{},", json_str(&self.id), port));
         s.push_str(&format!("\"watch\":{},", self.cfg.watch.len()));
         s.push_str(&format!(
             "\"phone_url\":{},",

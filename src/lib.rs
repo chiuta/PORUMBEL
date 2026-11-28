@@ -5,9 +5,12 @@
 
 pub mod adb;
 pub mod config;
+pub mod discover;
 pub mod doctor;
 pub mod hub;
+pub mod install;
 pub mod launch;
+pub mod notify;
 pub mod qr;
 pub mod server;
 pub mod util;
@@ -24,6 +27,12 @@ pub fn open_named(hub: &Hub, name: &str) -> Result<String, String> {
         Ok(msg) => {
             hub.mark_opened(name);
             hub.log(&msg);
+            if launch::find_legator(&hub.cfg).is_some() {
+                let n = count_images(&dir, &hub.cfg.extensions);
+                hub.notify("session", notify::Msg::Ready(n), 0);
+            } else {
+                hub.notify("no-legator", notify::Msg::NoLegator, 3600);
+            }
             Ok(msg)
         }
         Err(e) => {
@@ -31,4 +40,14 @@ pub fn open_named(hub: &Hub, name: &str) -> Result<String, String> {
             Err(e)
         }
     }
+}
+
+fn count_images(dir: &std::path::Path, exts: &[String]) -> usize {
+    std::fs::read_dir(dir)
+        .map(|rd| {
+            rd.flatten()
+                .filter(|e| util::has_ext_in(&e.file_name().to_string_lossy(), exts))
+                .count()
+        })
+        .unwrap_or(0)
 }

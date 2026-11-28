@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PORUMBEL</string>
+    <string name="waiting">Aștept poze noi</string>
+    <string name="not_paired">Neasociat. Deschide panoul PORUMBEL de pe computer și apasă linkul de asociere.</string>
+    <string name="paired">Asociat. %1$s</string>
+    <string name="sent">Trimise: %1$d</string>
+    <string name="offline">Computerul nu răspunde; reîncerc</string>
+    <string name="bad_token">Token respins; asociază din nou</string>
+    <string name="bad_link">Link de asociere invalid</string>
+    <string name="start">Pornește</string>
+</resources>

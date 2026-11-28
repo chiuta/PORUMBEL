@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PORUMBEL</string>
+    <string name="waiting">Új fotókra várok</string>
+    <string name="not_paired">Nincs párosítva. Nyisd meg a PORUMBEL panelt a számítógépen, és koppints a párosítási linkre.</string>
+    <string name="paired">Párosítva. %1$s</string>
+    <string name="sent">Elküldve: %1$d</string>
+    <string name="offline">A számítógép nem elérhető; újrapróbálom</string>
+    <string name="bad_token">A token elutasítva; párosítsd újra</string>
+    <string name="bad_link">Érvénytelen párosítási link</string>
+    <string name="start">Indítás</string>
+</resources>

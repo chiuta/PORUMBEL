@@ -68,6 +68,58 @@ pub fn run(hub: &Hub, conf: &Path) -> usize {
         line("--", "server", "disabled (serve = false)");
     }
 
+    if crate::install::is_installed() {
+        line("ok", "autostart", "PORUMBEL starts when you log in");
+    } else {
+        line(
+            "--",
+            "autostart",
+            "not set (`porumbel install` makes it start at login)",
+        );
+    }
+    if cfg.notify {
+        let tool = if cfg!(target_os = "macos") {
+            "osascript"
+        } else if cfg!(windows) {
+            "powershell"
+        } else {
+            "notify-send"
+        };
+        let found = std::env::var_os("PATH").is_some_and(|p| {
+            std::env::split_paths(&p)
+                .any(|d| d.join(tool).is_file() || d.join(format!("{tool}.exe")).is_file())
+        });
+        if found {
+            line("ok", "notify", &format!("{tool} available"));
+        } else {
+            line(
+                "warn",
+                "notify",
+                &format!("{tool} not found; no desktop notifications"),
+            );
+        }
+    }
+    if cfg.discover && cfg.serve {
+        line(
+            "ok",
+            "discovery",
+            &format!(
+                "beacon on UDP {}; id {}",
+                crate::discover::BEACON_PORT,
+                hub.id
+            ),
+        );
+    }
+    if cfg.cleanup_days > 0 {
+        line(
+            "ok",
+            "cleanup",
+            &format!(
+                "opened sessions older than {} days go to archive/",
+                cfg.cleanup_days
+            ),
+        );
+    }
     let lg = launch::describe(cfg);
     if lg.is_empty() {
         line(
@@ -83,6 +135,9 @@ pub fn run(hub: &Hub, conf: &Path) -> usize {
         match adb::version(hub) {
             Ok(v) => {
                 line("ok", "adb", &v);
+                if !cfg.adb_connect.is_empty() {
+                    line("ok", "adb connect", &cfg.adb_connect);
+                }
                 match adb::device(hub) {
                     Ok(s) => {
                         line("ok", "phone (adb)", &format!("connected: {s}"));
@@ -90,9 +145,9 @@ pub fn run(hub: &Hub, conf: &Path) -> usize {
                             Ok(f) => line(
                                 "ok",
                                 "phone_dir",
-                                &format!("{}: {} photo(s) visible", cfg.phone_dir, f.len()),
+                                &format!("{}: {} photo(s) visible", hub.phone_dir(), f.len()),
                             ),
-                            Err(e) => fail("phone_dir", &format!("{}: {e}", cfg.phone_dir)),
+                            Err(e) => fail("phone_dir", &format!("{}: {e}", hub.phone_dir())),
                         }
                     }
                     Err(e) => fail("phone (adb)", &e),

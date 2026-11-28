@@ -83,6 +83,8 @@ pub fn version(hub: &Hub) -> Result<String, String> {
     Ok(t.lines().next().unwrap_or("adb").trim().to_string())
 }
 
+const NO_PHONE: &str = "no phone connected";
+
 /// Is one phone connected and authorised? Returns its serial.
 pub fn device(hub: &Hub) -> Result<String, String> {
     let mut c = Command::new(&hub.cfg.adb_path);
@@ -114,22 +116,57 @@ pub fn device(hub: &Hub) -> Result<String, String> {
         }
     }
     found.ok_or(if other.is_empty() {
-        "no phone connected".to_string()
+        NO_PHONE.to_string()
     } else {
         other
     })
 }
 
-/// (remote path, size) of the files in the camera folder.
+/// Look for Open Camera's folder on the phone: the usual places first, then a shallow search.
+pub fn detect_dir(hub: &Hub) -> Option<String> {
+    let script = "for d in /sdcard/DCIM/OpenCamera /storage/emulated/0/DCIM/OpenCamera \
+        /sdcard/Pictures/OpenCamera /sdcard/DCIM/Open\\ Camera; do [ -d \"$d\" ] && echo \"$d\" && exit 0; done; \
+        find /sdcard/DCIM /sdcard/Pictures /sdcard -maxdepth 2 -type d -iname '*opencamera*' 2>/dev/null | head -1";
+    let mut c = adb_cmd(hub);
+    c.arg("shell").arg(script);
+    let text = run(c, hub.cfg.adb_timeout).ok()?;
+    text.lines()
+        .map(|l| l.trim())
+        .find(|l| l.starts_with('/') && !l.contains(['\n', '\r']))
+        .map(|l| l.trim_end_matches('/').to_string())
+}
+
+/// (remote path, size) of the files in the camera folder. When the folder is `auto`, or
+/// does not exist, Open Camera's folder is looked for on the phone.
 pub fn list_remote(hub: &Hub) -> Result<Vec<(String, u64)>, String> {
+    let dir = hub.phone_dir();
+    if dir != "auto" {
+        match list_in(hub, &dir) {
+            Err(e) if e.to_lowercase().contains("no such file") => {}
+            other => return other,
+        }
+    }
+    match detect_dir(hub) {
+        Some(d) if d != dir => {
+            hub.log(format!("ADB: Open Camera folder found: {d}"));
+            hub.set_phone_dir_found(&d);
+            list_in(hub, &d)
+        }
+        _ => Err(format!(
+            "folder {dir} not found on the phone; set phone_dir (or phone_dir = auto)"
+        )),
+    }
+}
+
+fn list_in(hub: &Hub, dir: &str) -> Result<Vec<(String, u64)>, String> {
+    let dir = dir.trim_end_matches('/');
     let script = format!(
         "find {} -maxdepth 1 -type f -exec stat -c '%s %n' {{}} +",
-        shq(hub.cfg.phone_dir.trim_end_matches('/'))
+        shq(dir)
     );
     let mut c = adb_cmd(hub);
     c.arg("shell").arg(script);
     let text = run(c, hub.cfg.adb_timeout)?;
-    let dir = hub.cfg.phone_dir.trim_end_matches('/');
     let mut v = Vec::new();
     for l in text.lines() {
         let Some((s, p)) = l.split_once(' ') else {
@@ -152,7 +189,39 @@ pub fn list_remote(hub: &Hub) -> Result<Vec<(String, u64)>, String> {
         }
         v.push((p.to_string(), size));
     }
+    // oldest first: Open Camera's names (IMG_YYYYMMDD_HHMMSS) sort by shooting time, so a
+    // batch is filed in order and the session folder is named after the first photo
+    v.sort();
     Ok(v)
+}
+
+/// Last time `adb connect` was tried (seconds); retried at most every 15 s.
+static LAST_CONNECT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// Wi-Fi debugging: `adb connect HOST:PORT` when no phone is visible.
+fn try_connect(hub: &Hub) {
+    use std::sync::atomic::Ordering;
+    let target = hub.cfg.adb_connect.trim();
+    let ok = !target.is_empty()
+        && !target.starts_with('-')
+        && target
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"._:-[]".contains(&b));
+    if !ok {
+        return;
+    }
+    let now = util::now_unix();
+    if now.saturating_sub(LAST_CONNECT.load(Ordering::Relaxed)) < 15 {
+        return;
+    }
+    LAST_CONNECT.store(now, Ordering::Relaxed);
+    let mut c = Command::new(&hub.cfg.adb_path);
+    c.arg("connect").arg(target).stdin(Stdio::null());
+    #[cfg(windows)]
+    c.creation_flags(0x0800_0000);
+    if let Ok(t) = run(c, hub.cfg.adb_timeout.min(20)) {
+        hub.set_adb_state(&format!("adb connect: {}", t.trim()));
+    }
 }
 
 fn pull(hub: &Hub, remote: &str, local: &std::path::Path) -> Result<(), String> {
@@ -164,7 +233,14 @@ fn pull(hub: &Hub, remote: &str, local: &std::path::Path) -> Result<(), String> 
 /// One polling pass. `prev` holds the sizes seen on the previous pass: a file is taken
 /// only when its size did not change since (Open Camera is done writing it).
 pub fn pass(hub: &Hub, prev: &mut HashMap<String, u64>) -> Result<(), String> {
-    let serial = device(hub)?;
+    let serial = match device(hub) {
+        Ok(s) => s,
+        Err(e) if e == NO_PHONE && !hub.cfg.adb_connect.is_empty() => {
+            try_connect(hub);
+            device(hub)?
+        }
+        Err(e) => return Err(e),
+    };
     hub.set_adb_state(&format!("connected ({serial})"));
     let files = list_remote(hub)?;
     let base = |p: &str| p.rsplit('/').next().unwrap_or(p).to_string();
@@ -195,6 +271,7 @@ pub fn pass(hub: &Hub, prev: &mut HashMap<String, u64>) -> Result<(), String> {
         if let Err(e) = pull(hub, &path, &tmp) {
             hub.log(format!("ADB: cannot pull {name}: {e}"));
             let _ = std::fs::remove_file(&tmp);
+            hub.pull_failed(&name);
             continue;
         }
         let got = std::fs::metadata(&tmp).map(|m| m.len()).unwrap_or(0);
@@ -205,6 +282,7 @@ pub fn pass(hub: &Hub, prev: &mut HashMap<String, u64>) -> Result<(), String> {
         match hub.ingest(&tmp, &name, "ADB") {
             Ok(_) => {
                 now.remove(&path);
+                hub.pull_ok(&name);
                 if hub.cfg.adb_delete {
                     let mut c = adb_cmd(hub);
                     c.arg("shell").arg(format!("rm -f -- {}", shq(&path)));
@@ -213,15 +291,48 @@ pub fn pass(hub: &Hub, prev: &mut HashMap<String, u64>) -> Result<(), String> {
                     }
                 }
             }
-            Err(e) => hub.log(format!("ADB: {name}: {e}")),
+            Err(e) => {
+                hub.log(format!("ADB: {name}: {e}"));
+                // a file that is not an image will not become one: stop pulling it every poll
+                if e.starts_with("content does not match")
+                    || e.starts_with("file type not accepted")
+                {
+                    hub.mark_seen(&name, size);
+                    now.remove(&path);
+                }
+            }
         }
     }
     *prev = now;
     Ok(())
 }
 
+/// What a polling pass means for the session and the user: unplugging ends the running
+/// session at once (so LegatorOCR opens without waiting for the idle gap), and a phone that
+/// has not authorised this computer gets a notification.
+pub fn handle_result(hub: &Hub, connected: &mut bool, r: Result<(), String>) {
+    match r {
+        Ok(()) => *connected = true,
+        Err(e) => {
+            if *connected && e.starts_with(NO_PHONE) {
+                hub.close_current();
+                hub.notify("adb-lost", crate::notify::Msg::AdbLost, 60);
+            }
+            if e.starts_with("phone not authorised") {
+                hub.notify("adb-auth", crate::notify::Msg::AdbUnauthorized, 600);
+            }
+            // a timeout or a listing error is transient; only a missing phone ends "connected"
+            if e.starts_with(NO_PHONE) || e.starts_with("phone") {
+                *connected = false;
+            }
+            hub.set_adb_state(&e);
+        }
+    }
+}
+
 pub fn run_loop(hub: &Hub) {
     let mut prev = HashMap::new();
+    let mut connected = false;
     loop {
         if hub.cfg.once {
             // two looks one second apart stand in for the polling history
@@ -230,9 +341,7 @@ pub fn run_loop(hub: &Hub) {
             }
             std::thread::sleep(Duration::from_secs(1));
         }
-        if let Err(e) = pass(hub, &mut prev) {
-            hub.set_adb_state(&e);
-        }
+        handle_result(hub, &mut connected, pass(hub, &mut prev));
         if hub.cfg.once {
             return;
         }

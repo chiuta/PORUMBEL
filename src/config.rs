@@ -40,6 +40,28 @@ pub struct Config {
     pub once: bool,
     /// check that a file's first bytes match its extension
     pub verify_content: bool,
+    /// desktop notifications (session ready, phone lost, problems)
+    pub notify: bool,
+    /// language of notifications: "auto" (from LANG) or ro/en/fr/it/es/pt/de/hu
+    pub lang: String,
+    /// move sessions already opened and older than this many days into `archive/` (0 = never)
+    pub cleanup_days: u64,
+    /// keep a rotating log file in the inbox
+    pub log_file: bool,
+    /// announce this server on the local network (UDP beacon, mDNS) so the phone finds it
+    pub discover: bool,
+    /// `HOST:PORT` of a phone with Wi-Fi debugging; `adb connect` is retried when no phone is seen
+    pub adb_connect: String,
+    /// how LegatorOCR is started for a finished session
+    pub launch_mode: LaunchMode,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LaunchMode {
+    /// a new LegatorOCR window per session
+    New,
+    /// pass the folder to an already running LegatorOCR (it starts one if there is none)
+    Reuse,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -51,6 +73,8 @@ pub enum Cmd {
     Forget,
     PrintConfig,
     Doctor,
+    Install,
+    Uninstall,
     Help,
     Version,
 }
@@ -86,6 +110,13 @@ impl Default for Config {
                 .collect(),
             once: false,
             verify_content: true,
+            notify: true,
+            lang: "auto".into(),
+            cleanup_days: 0,
+            log_file: true,
+            discover: true,
+            adb_connect: String::new(),
+            launch_mode: LaunchMode::New,
         }
     }
 }
@@ -174,6 +205,28 @@ impl Config {
                 }
             }
             "verify_content" => self.verify_content = parse_bool(val)?,
+            "notify" => self.notify = parse_bool(val)?,
+            "lang" => {
+                let v = val.to_ascii_lowercase();
+                if v != "auto" && !crate::notify::LANGS.contains(&v.as_str()) {
+                    return Err(format!(
+                        "lang: expected auto or one of {}",
+                        crate::notify::LANGS.join(", ")
+                    ));
+                }
+                self.lang = v;
+            }
+            "cleanup_days" => self.cleanup_days = parse_num(&key, val)?,
+            "log_file" => self.log_file = parse_bool(val)?,
+            "discover" => self.discover = parse_bool(val)?,
+            "adb_connect" => self.adb_connect = val.to_string(),
+            "launch_mode" => {
+                self.launch_mode = match val.to_ascii_lowercase().as_str() {
+                    "new" => LaunchMode::New,
+                    "reuse" => LaunchMode::Reuse,
+                    o => return Err(format!("launch_mode: expected new or reuse, got {o}")),
+                }
+            }
             "once" => self.once = parse_bool(val)?,
             other => return Err(format!("unknown setting: {other}")),
         }
@@ -221,6 +274,7 @@ impl Config {
             self.verify_content,
             self.adb_timeout
         ));
+        s.push_str(&format!("\n# Automatizări / automation\n# notify = notificări de sistem; lang = auto|ro|en|fr|it|es|pt|de|hu\nnotify = {}\nlang = {}\n# Sesiunile deja deschise și mai vechi de N zile se mută în archive/ (0 = niciodată)\n# Opened sessions older than N days are moved to archive/ (0 = never)\ncleanup_days = {}\nlog_file = {}\n# Anunță serverul în rețea (aplicația Android îl găsește singură)\n# Announce the server on the network (the Android companion finds it by itself)\ndiscover = {}\n# Depanare Wi-Fi: HOST:PORT al telefonului, reconectare automată / Wi-Fi debugging: reconnect automatically\nadb_connect = {}\n# launch_mode = new | reuse (un singur LegatorOCR, primește folderele / one LegatorOCR window receives the folders)\nlaunch_mode = {}\n", self.notify, self.lang, self.cleanup_days, self.log_file, self.discover, self.adb_connect, if self.launch_mode == LaunchMode::Reuse { "reuse" } else { "new" }));
         s
     }
 
@@ -299,6 +353,8 @@ USAGE
   porumbel forget               forget which photos were already received
   porumbel print-config         show the effective settings
   porumbel doctor               check folder, port, adb, phone and LegatorOCR
+  porumbel install              start PORUMBEL automatically when you log in
+  porumbel uninstall            undo that
 
 OPTIONS (same names as in the settings file)
   --config FILE        settings file            --inbox DIR      destination folder
@@ -313,6 +369,11 @@ OPTIONS (same names as in the settings file)
   --open auto|manual   open LegatorOCR automatically or only on request
   --launch PROG        LegatorOCR program       --launch-args \"ARGS\"
   --extensions LIST    default jpg,jpeg,png,tif,tiff,bmp
+  --adb-connect HOST:PORT   reconnect Wi-Fi debugging automatically
+  --no-notify          no desktop notifications   --lang auto|ro|en|fr|it|es|pt|de|hu
+  --cleanup-days N     archive opened sessions older than N days (0 = never)
+  --no-discover        do not announce the server on the network
+  --launch-mode new|reuse   one LegatorOCR window per session, or feed a running one
   --once               one pass of ADB/watch, then exit
   -h, --help   -V, --version
 ";
@@ -321,13 +382,14 @@ OPTIONS (same names as in the settings file)
 pub fn apply_args(cfg: &mut Config, args: &[String]) -> Result<Cmd, String> {
     let mut cmd = Cmd::Run;
     let mut i = 0;
-    const BOOLS: [&str; 6] = [
+    const BOOLS: [&str; 7] = [
         "adb",
         "adb-all",
         "adb-delete",
         "watch-move",
         "watch-all",
         "once",
+        "discover",
     ];
     while i < args.len() {
         let a = &args[i];
@@ -348,6 +410,10 @@ pub fn apply_args(cfg: &mut Config, args: &[String]) -> Result<Cmd, String> {
             }
             if flag == "no-serve" {
                 cfg.serve = false;
+            } else if flag == "no-notify" {
+                cfg.notify = false;
+            } else if flag == "no-discover" {
+                cfg.discover = false;
             } else if let Some((k, v)) = flag.split_once('=') {
                 cfg.set(k, v)?;
             } else if BOOLS.contains(&flag) {
@@ -369,6 +435,8 @@ pub fn apply_args(cfg: &mut Config, args: &[String]) -> Result<Cmd, String> {
                 "forget" => cmd = Cmd::Forget,
                 "print-config" => cmd = Cmd::PrintConfig,
                 "doctor" => cmd = Cmd::Doctor,
+                "install" => cmd = Cmd::Install,
+                "uninstall" => cmd = Cmd::Uninstall,
                 other => return Err(format!("unknown argument: {other}  (try --help)")),
             }
         }

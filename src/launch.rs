@@ -93,6 +93,10 @@ pub fn open_in_file_manager(dir: &Path) -> std::io::Result<()> {
 pub fn open_session(cfg: &Config, dir: &Path) -> Result<String, String> {
     if let Some(prog) = find_legator(cfg) {
         let mut c = Command::new(&prog);
+        if cfg.launch_mode == crate::config::LaunchMode::Reuse {
+            // an open LegatorOCR window takes the folder; without one, this starts it
+            c.arg("--reuse");
+        }
         c.args(&cfg.launch_args).arg(dir);
         return detach(c)
             .map(|_| format!("LegatorOCR ← {}", dir.display()))

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PORUMBEL</string>
+    <string name="waiting">Waiting for new photos</string>
+    <string name="not_paired">Not paired. Open the PORUMBEL panel on the computer and tap the pairing link.</string>
+    <string name="paired">Paired. %1$s</string>
+    <string name="sent">Sent: %1$d</string>
+    <string name="offline">Computer not reachable; will retry</string>
+    <string name="bad_token">Token rejected; pair again</string>
+    <string name="bad_link">Invalid pairing link</string>
+    <string name="start">Start</string>
+</resources>
