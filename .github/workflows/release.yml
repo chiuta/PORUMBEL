@@ -61,6 +61,9 @@ jobs:
             t=$(echo "${{ matrix.target }}" | tr 'a-z-' 'A-Z_')
             export "CARGO_TARGET_${t}_LINKER=rust-lld"
           fi
+          if [ "${{ matrix.name }}" = "linux-riscv64" ]; then
+            export RUSTFLAGS="-C target-feature=+crt-static"   # avoids the -lgcc_s link error
+          fi
           cargo build --release --target ${{ matrix.target }}
       - name: Package
         shell: bash
@@ -85,8 +88,29 @@ jobs:
             porumbel-*.tar.gz
             porumbel-*.zip
           if-no-files-found: error
+  apk:
+    runs-on: ubuntu-26.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - name: Build the APK (debug-signed)
+        working-directory: android
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          gradle --no-daemon test assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "../porumbel-${TAG}-android.apk"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: android
+          path: porumbel-*-android.apk
+          if-no-files-found: error
   release:
-    needs: build
+    needs: [build, apk]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/download-artifact@v5
