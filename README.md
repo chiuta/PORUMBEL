@@ -117,3 +117,8 @@ against a stand-in `legatorocr-gui`.
 ## License
 
 MIT — see [LICENSE](LICENSE). © 2026 Alexio.
+
+
+## Automatic operation
+
+→ [docs/AUTOMATION.en.md](docs/AUTOMATION.en.md)

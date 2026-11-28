@@ -24,3 +24,8 @@ Definições completas, limites e guias passo a passo: [README.md](README.md) e 
 ## Licença
 
 MIT — [LICENSE](LICENSE). © 2026 Alexio.
+
+
+## Funcionamento automático
+
+→ [docs/AUTOMATION.pt.md](docs/AUTOMATION.pt.md)

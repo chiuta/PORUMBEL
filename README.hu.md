@@ -24,3 +24,8 @@ Teljes beállítások, korlátok és lépésenkénti útmutatók: [README.md](RE
 ## Licenc
 
 MIT — [LICENSE](LICENSE). © 2026 Alexio.
+
+
+## Automatikus működés
+
+→ [docs/AUTOMATION.hu.md](docs/AUTOMATION.hu.md)

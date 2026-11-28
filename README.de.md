@@ -24,3 +24,8 @@ Alle Einstellungen, Grenzen und Schritt-für-Schritt-Anleitungen: [README.md](RE
 ## Lizenz
 
 MIT — [LICENSE](LICENSE). © 2026 Alexio.
+
+
+## Automatischer Betrieb
+
+→ [docs/AUTOMATION.de.md](docs/AUTOMATION.de.md)

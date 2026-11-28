@@ -24,3 +24,8 @@ Réglages complets, limites et guides pas à pas : [README.md](README.md) et [do
 ## Licence
 
 MIT — [LICENSE](LICENSE). © 2026 Alexio.
+
+
+## Fonctionnement automatique
+
+→ [docs/AUTOMATION.fr.md](docs/AUTOMATION.fr.md)
