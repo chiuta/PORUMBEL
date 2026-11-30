@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PORUMBEL — pozele din Open Camera, direct în LegatorOCR</title>
 <meta name="description" content="Duce automat pozele făcute cu Open Camera în folderul de pe calculator și le deschide în LegatorOCR. Rust, fără dependențe, fără cloud.">
-<link rel="alternate" hreflang="ro" href="https://porumbel.chiuta.ro/#ro"><link rel="alternate" hreflang="en" href="https://porumbel.chiuta.ro/#en"><link rel="alternate" hreflang="fr" href="https://porumbel.chiuta.ro/#fr"><link rel="alternate" hreflang="it" href="https://porumbel.chiuta.ro/#it"><link rel="alternate" hreflang="es" href="https://porumbel.chiuta.ro/#es"><link rel="alternate" hreflang="pt" href="https://porumbel.chiuta.ro/#pt"><link rel="alternate" hreflang="de" href="https://porumbel.chiuta.ro/#de"><link rel="alternate" hreflang="hu" href="https://porumbel.chiuta.ro/#hu">
+<link rel="alternate" hreflang="ro" href="https://porumbel.chiuta.ro/#ro"><link rel="alternate" hreflang="en" href="https://porumbel.chiuta.ro/#en"><link rel="alternate" hreflang="fr" href="https://porumbel.chiuta.ro/#fr"><link rel="alternate" hreflang="it" href="https://porumbel.chiuta.ro/#it"><link rel="alternate" hreflang="es" href="https://porumbel.chiuta.ro/#es"><link rel="alternate" hreflang="pt" href="https://porumbel.chiuta.ro/#pt"><link rel="alternate" hreflang="de" href="https://porumbel.chiuta.ro/#de"><link rel="alternate" hreflang="hu" href="https://porumbel.chiuta.ro/#hu"><link rel="alternate" hreflang="uk" href="https://porumbel.chiuta.ro/#uk"><link rel="alternate" hreflang="rmy" href="https://porumbel.chiuta.ro/#rmy"><link rel="alternate" hreflang="tr" href="https://porumbel.chiuta.ro/#tr"><link rel="alternate" hreflang="crh" href="https://porumbel.chiuta.ro/#crh"><link rel="alternate" hreflang="ru" href="https://porumbel.chiuta.ro/#ru"><link rel="alternate" hreflang="sr" href="https://porumbel.chiuta.ro/#sr"><link rel="alternate" hreflang="sk" href="https://porumbel.chiuta.ro/#sk"><link rel="alternate" hreflang="bg" href="https://porumbel.chiuta.ro/#bg"><link rel="alternate" hreflang="hr" href="https://porumbel.chiuta.ro/#hr"><link rel="alternate" hreflang="el" href="https://porumbel.chiuta.ro/#el"><link rel="alternate" hreflang="yi" href="https://porumbel.chiuta.ro/#yi"><link rel="alternate" hreflang="cs" href="https://porumbel.chiuta.ro/#cs"><link rel="alternate" hreflang="pl" href="https://porumbel.chiuta.ro/#pl"><link rel="alternate" hreflang="hy" href="https://porumbel.chiuta.ro/#hy"><link rel="alternate" hreflang="rue" href="https://porumbel.chiuta.ro/#rue"><link rel="alternate" hreflang="sq" href="https://porumbel.chiuta.ro/#sq"><link rel="alternate" hreflang="mk" href="https://porumbel.chiuta.ro/#mk"><link rel="alternate" hreflang="eo" href="https://porumbel.chiuta.ro/#eo"><link rel="alternate" hreflang="la" href="https://porumbel.chiuta.ro/#la">
 <style>
 :root{--bg:#f6f4ef;--fg:#1d2327;--mut:#5d6870;--card:#fff;--line:#d9d4c8;--acc:#1f5f8b;--warn:#8a5a00}
 @media(prefers-color-scheme:dark){:root{--bg:#15191c;--fg:#e8e6e1;--mut:#9aa5ac;--card:#1f2428;--line:#343c42;--acc:#6fb1de;--warn:#e6b450}}
@@ -32,7 +32,7 @@ footer{margin-top:2rem;font-size:.85rem}
 </style>
 </head>
 <body><main>
-<nav aria-label="Language"><a href="#ro" data-go="ro" hreflang="ro">Română</a><a href="#en" data-go="en" hreflang="en">English</a><a href="#fr" data-go="fr" hreflang="fr">Français</a><a href="#it" data-go="it" hreflang="it">Italiano</a><a href="#es" data-go="es" hreflang="es">Español</a><a href="#pt" data-go="pt" hreflang="pt">Português</a><a href="#de" data-go="de" hreflang="de">Deutsch</a><a href="#hu" data-go="hu" hreflang="hu">Magyar</a></nav>
+<nav aria-label="Language"><a href="#ro" data-go="ro" hreflang="ro">Română</a><a href="#en" data-go="en" hreflang="en">English</a><a href="#fr" data-go="fr" hreflang="fr">Français</a><a href="#it" data-go="it" hreflang="it">Italiano</a><a href="#es" data-go="es" hreflang="es">Español</a><a href="#pt" data-go="pt" hreflang="pt">Português</a><a href="#de" data-go="de" hreflang="de">Deutsch</a><a href="#hu" data-go="hu" hreflang="hu">Magyar</a><a href="#uk" data-go="uk" hreflang="uk">Українська</a><a href="#rmy" data-go="rmy" hreflang="rmy">Romani čhib</a><a href="#tr" data-go="tr" hreflang="tr">Türkçe</a><a href="#crh" data-go="crh" hreflang="crh">Qırımtatarca</a><a href="#ru" data-go="ru" hreflang="ru">Русский</a><a href="#sr" data-go="sr" hreflang="sr">Српски</a><a href="#sk" data-go="sk" hreflang="sk">Slovenčina</a><a href="#bg" data-go="bg" hreflang="bg">Български</a><a href="#hr" data-go="hr" hreflang="hr">Hrvatski</a><a href="#el" data-go="el" hreflang="el">Ελληνικά</a><a href="#yi" data-go="yi" hreflang="yi">ייִדיש</a><a href="#cs" data-go="cs" hreflang="cs">Čeština</a><a href="#pl" data-go="pl" hreflang="pl">Polski</a><a href="#hy" data-go="hy" hreflang="hy">Հայերեն</a><a href="#rue" data-go="rue" hreflang="rue">Русиньскый язык</a><a href="#sq" data-go="sq" hreflang="sq">Shqip</a><a href="#mk" data-go="mk" hreflang="mk">Македонски</a><a href="#eo" data-go="eo" hreflang="eo">Esperanto</a><a href="#la" data-go="la" hreflang="la">Latina</a></nav>
 <section lang="ro" data-l="ro">
 <h1>PORUMBEL</h1>
 <p class="tag">Un porumbel-curier pentru scanările tale</p>
@@ -153,10 +153,295 @@ porumbel doctor                           # ha valami nem megy: diagnosztika</pr
 <p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.hu.md">Lépésről lépésre útmutató (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.hu.md">Korlátok és biztonság</a> · <a href="https://github.com/chiuta/PORUMBEL">Forráskód</a></p>
 <p class="mut">Egyetlen kis Rust program, <b>külső könyvtárak nélkül</b>. Nincs fiók, nincs felhő; MIT-licenc.</p>
 </section>
+<section lang="uk" data-l="uk">
+<h1>PORUMBEL</h1>
+<p class="tag">Поштовий голуб для ваших сканів</p>
+<p>Автоматично переносить фото, зроблені в <b>Open Camera</b>, у теку на вашому комп’ютері — по одній підтеці на кожен сеанс зйомки — і відкриває кожен завершений сеанс у <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Три способи перенесення, які можуть працювати разом</b><ol><li><b>Wi‑Fi</b> — QR-код і сторінка завантаження в браузері або WebDAV для застосунків синхронізації;</li><li><b>ADB</b> — нові фото беруться прямо з теки камери через USB або Wi‑Fi;</li><li><b>синхронізована тека</b> — наприклад, за допомогою Syncthing.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Що ще він робить</b><ul><li>90-секундна пауза між фото завершує сеанс; LegatorOCR сам відкривається із завантаженою текою.</li><li>Жодних дублікатів: фото, отримане один раз, ніколи не береться вдруге.</li><li>Перевіряє файли (чисті імена, справжній вміст зображення) і запитує пароль у мережі.</li><li>Панель керування 8 мовами та <code>porumbel doctor</code> для діагностики.</li></ul></div>
+<div class="card"><b>Завантаження</b><p>Windows, macOS (Apple silicon та Intel) і Linux (x86_64, aarch64, i686, armv7; зі статичним зв’язуванням, тож працюють і на старих дистрибутивах). <a href="https://github.com/chiuta/PORUMBEL/releases">Сторінка випусків</a> Android: файл <code>PORUMBEL-android.apk</code> на сторінці випусків.</p><p class="alpha"><b>Альфа-випуск.</b> Протокол перевірено, але ще не на справжніх телефонах і справжніх застосунках синхронізації — розкажіть, що ви бачите.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Покроковий посібник (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.uk.md">Обмеження та безпека</a> · <a href="https://github.com/chiuta/PORUMBEL">Вихідний код</a></p>
+<p class="mut">Одна маленька програма на Rust, <b>жодних сторонніх крейтів</b>. Без облікового запису, без хмари; ліцензія MIT.</p>
+</section>
+<section lang="rmy" data-l="rmy">
+<h1>PORUMBEL</h1>
+<p class="tag">Jekh porumbo-šaripnaskro vaš tumare skaniji</p>
+<p>Anel e fotografiji, len ando <b>Open Camera</b>, pe jekh papka ande tumaro kompjuteri korkoro, jekh telpapka vaš sa sesiji e fotografisaripnaskiri, thaj putrel sa kaj sesija kaj si gata ando <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Trin droma vaš transfero, save šaj kerena buti khetane</b><ol><li><b>Wi‑Fi</b> — QR-kodo thaj jekh pagina vaš upload ando browseri, vaj WebDAV vaš e sinkronizaciji aplikaciji;</li><li><b>ADB</b> — e neve fotografiji len pe direkto andar i papka e kameraki pharal USB vaj Wi‑Fi;</li><li><b>sinkronizime papka</b> — sar sasto, e Syncthing-ea.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>So kerela pale</b><ul><li>Jekh pauza vaš 90 sekundi maškar e fotografiji svarșarel e sesija; LegatorOCR putrel korkoro e papkasa čhutni.</li><li>Na si dublikati: jekh fotografija ke si lini jekhvar, ni ka ovel lini vaš o dujto drom.</li><li>Dikhela e fișieri (kuče nava, chačo ikoni-ginaripen) thaj mangela parola ando rrețea.</li><li>Panelo vaš kontrola ande 8 čhiba thaj <code>porumbel doctor</code> vaš diagnostika.</li></ul></div>
+<div class="card"><b>Download</b><p>Windows, macOS (Apple silicon thaj Intel) thaj Linux (x86_64, aarch64, i686, armv7; statikones phandle, vaj phiren thaj pe phuré distribuciji). <a href="https://github.com/chiuta/PORUMBEL/releases">Pagina e relizurenqiri</a> Android: o fișieri <code>PORUMBEL-android.apk</code> pe pagina e relizurenqiri.</p><p class="alpha"><b>Alfa relizo.</b> O protokolo si testisardo, ama na ke čačipnaskere telefonja thaj čačipnaskere sinkronizaciji aplikaciji — phenen amen so dikhen.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Ghid pas-pas (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.rmy.md">Limiti thaj siguranca</a> · <a href="https://github.com/chiuta/PORUMBEL">Kodo-sursa</a></p>
+<p class="mut">Jekh cikno program ande Rust, <b>bi terțe crates</b>. Bi kontosko, bi cloud; licenca MIT.</p>
+</section>
+<section lang="tr" data-l="tr">
+<h1>PORUMBEL</h1>
+<p class="tag">Taramalarınız için bir posta güvercini</p>
+<p><b>Open Camera</b> ile çekilen fotoğrafları, her çekim oturumu için bir alt klasör olacak şekilde otomatik olarak bilgisayarınızdaki bir klasöre taşır ve tamamlanan her oturumu <a href="https://legatorocr.chiuta.ro">LegatorOCR</a> içinde açar.</p>
+<div class="card"><b>Birlikte çalışabilen üç aktarım yolu</b><ol><li><b>Wi‑Fi</b> — QR kodu ve tarayıcıdan yükleme sayfası ya da eşitleme uygulamaları için WebDAV;</li><li><b>ADB</b> — yeni fotoğraflar USB veya Wi‑Fi üzerinden doğrudan kamera klasöründen çekilir;</li><li><b>eşitlenen klasör</b> — örneğin Syncthing ile.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Başka neler yapar</b><ul><li>Fotoğraflar arasındaki 90 saniyelik bir ara oturumu bitirir; LegatorOCR klasör yüklenmiş olarak kendiliğinden açılır.</li><li>Yinelenen yok: bir kez alınan fotoğraf asla ikinci kez alınmaz.</li><li>Dosyaları denetler (temiz adlar, gerçek görüntü içeriği) ve ağda parola ister.</li><li>8 dilde denetim paneli ve tanılama için <code>porumbel doctor</code>.</li></ul></div>
+<div class="card"><b>İndir</b><p>Windows, macOS (Apple silicon ve Intel) ve Linux (x86_64, aarch64, i686, armv7; statik olarak bağlanmıştır, bu yüzden eski dağıtımlarda da çalışır). <a href="https://github.com/chiuta/PORUMBEL/releases">Sürümler sayfası</a> Android: sürümler sayfasındaki <code>PORUMBEL-android.apk</code> dosyası.</p><p class="alpha"><b>Alfa sürümü.</b> Protokol test edildi, ancak henüz gerçek telefonlarda ve gerçek eşitleme uygulamalarında değil — ne gördüğünüzü bize bildirin.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Adım adım kılavuz (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.tr.md">Sınırlar ve güvenlik</a> · <a href="https://github.com/chiuta/PORUMBEL">Kaynak kodu</a></p>
+<p class="mut">Rust ile yazılmış tek küçük program, <b>üçüncü taraf crate yok</b>. Hesap yok, bulut yok; MIT lisansı.</p>
+</section>
+<section lang="crh" data-l="crh">
+<h1>PORUMBEL</h1>
+<p class="tag">Taramalarıñız içün bir poçta kögerçini</p>
+<p><b>Open Camera</b> ile çekilgen fotoğraflarnı, er bir çekim oturımı içün bir alt klasör olaraq, avtomatik surette kompyuteriñizdeki klasörge taşıy ve er bir tamamlanğan oturımnı <a href="https://legatorocr.chiuta.ro">LegatorOCR</a> içinde aça.</p>
+<div class="card"><b>Beraber çalışa bilgen üç aktarım yolu</b><ol><li><b>Wi‑Fi</b> — QR kodu ve brauzerden yükleme sayfası ya da sinhronizatsiya ilovaları içün WebDAV;</li><li><b>ADB</b> — yañı fotoğraflar USB yaki Wi‑Fi vasıtasınen toğrudan kamera klasöründen alına;</li><li><b>sinhronizatsiya etilgen klasör</b> — meselâ Syncthing ile.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Yañıdan ne yapa</b><ul><li>Fotoğraflar arasındaki 90 saniyelik ara oturımnı bitire; LegatorOCR klasör yüklengen alda kendi-kendine açıla.</li><li>Tekrarlanğanı yoq: bir kere alınğan fotoğraf asla ekinci kere alınmay.</li><li>Dosyalarnı teşkere (temiz adlar, aqiqiy tasvir mazmunı) ve şebekede parol soray.</li><li>8 tilde idare paneli ve tanı içün <code>porumbel doctor</code>.</li></ul></div>
+<div class="card"><b>Yükle</b><p>Windows, macOS (Apple silicon ve Intel) ve Linux (x86_64, aarch64, i686, armv7; statik bağlanğan, onıñ içün eski dağıtımlarda da çalışa). <a href="https://github.com/chiuta/PORUMBEL/releases">Neşirler sayfası</a> Android: neşirler sayfasındaki <code>PORUMBEL-android.apk</code> dosyası.</p><p class="alpha"><b>Alfa neşri.</b> Protokol sınaldı, amma deñgin aqiqiy telefonlarda ve aqiqiy sinhronizatsiya ilovalarında degil — ne körgeniñizni bizge ayıtıñız.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Adım-adım rehber (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.crh.md">Çeklemeler ve emniyet</a> · <a href="https://github.com/chiuta/PORUMBEL">Menba kodu</a></p>
+<p class="mut">Rust'ta yazılğan bir küçük programma, <b>üçünci taraf crate yoq</b>. Hesap yoq, bulut yoq; MIT lisenziyası.</p>
+</section>
+<section lang="ru" data-l="ru">
+<h1>PORUMBEL</h1>
+<p class="tag">Почтовый голубь для ваших сканов</p>
+<p>Автоматически переносит фото, сделанные в <b>Open Camera</b>, в папку на вашем компьютере — по одной подпапке на каждый сеанс съёмки — и открывает каждый завершённый сеанс в <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Три способа передачи, которые могут работать вместе</b><ol><li><b>Wi‑Fi</b> — QR-код и страница загрузки в браузере или WebDAV для приложений синхронизации;</li><li><b>ADB</b> — новые фото забираются прямо из папки камеры по USB или Wi‑Fi;</li><li><b>синхронизируемая папка</b> — например, с помощью Syncthing.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Что ещё он умеет</b><ul><li>Пауза в 90 секунд между фото завершает сеанс; LegatorOCR открывается сам с загруженной папкой.</li><li>Никаких дубликатов: фото, полученное один раз, никогда не берётся повторно.</li><li>Проверяет файлы (чистые имена, настоящее содержимое изображения) и запрашивает пароль в сети.</li><li>Панель управления на 8 языках и <code>porumbel doctor</code> для диагностики.</li></ul></div>
+<div class="card"><b>Скачать</b><p>Windows, macOS (Apple silicon и Intel) и Linux (x86_64, aarch64, i686, armv7; со статической компоновкой, поэтому работают и на старых дистрибутивах). <a href="https://github.com/chiuta/PORUMBEL/releases">Страница релизов</a> Android: файл <code>PORUMBEL-android.apk</code> на странице релизов.</p><p class="alpha"><b>Альфа-релиз.</b> Протокол проверен, но ещё не на настоящих телефонах и настоящих приложениях синхронизации — расскажите, что вы видите.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Пошаговое руководство (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.ru.md">Ограничения и безопасность</a> · <a href="https://github.com/chiuta/PORUMBEL">Исходный код</a></p>
+<p class="mut">Одна небольшая программа на Rust, <b>без сторонних крейтов</b>. Без учётной записи, без облака; лицензия MIT.</p>
+</section>
+<section lang="sr" data-l="sr">
+<h1>PORUMBEL</h1>
+<p class="tag">Поштански голуб за ваше скенове</p>
+<p>Аутоматски преноси фотографије снимљене у <b>Open Camera</b> у фолдер на вашем рачунару — по један подфолдер за сваку сесију снимања — и отвара сваку завршену сесију у <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Три начина преноса, који могу радити заједно</b><ol><li><b>Wi‑Fi</b> — QR код и страница за отпремање у прегледачу или WebDAV за апликације за синхронизацију;</li><li><b>ADB</b> — нове фотографије се узимају право из фолдера камере преко USB-а или Wi‑Fi-ја;</li><li><b>синхронизовани фолдер</b> — на пример помоћу Syncthing-а.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Шта још ради</b><ul><li>Пауза од 90 секунди између фотографија завршава сесију; LegatorOCR се сам отвара са учитаним фолдером.</li><li>Без дупликата: фотографија примљена једном никад се не узима други пут.</li><li>Проверава датотеке (чисти називи, прави садржај слике) и тражи лозинку на мрежи.</li><li>Контролна табла на 8 језика и <code>porumbel doctor</code> за дијагностику.</li></ul></div>
+<div class="card"><b>Преузимање</b><p>Windows, macOS (Apple silicon и Intel) и Linux (x86_64, aarch64, i686, armv7; статички повезани, па раде и на старим дистрибуцијама). <a href="https://github.com/chiuta/PORUMBEL/releases">Страница издања</a> Android: датотека <code>PORUMBEL-android.apk</code> на страници издања.</p><p class="alpha"><b>Алфа издање.</b> Протокол је тестиран, али још не на правим телефонима и правим апликацијама за синхронизацију — јавите нам шта видите.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Водич корак по корак (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.sr.md">Ограничења и безбедност</a> · <a href="https://github.com/chiuta/PORUMBEL">Изворни код</a></p>
+<p class="mut">Један мали програм у Rust-у, <b>без крејтова трећих страна</b>. Без налога, без облака; MIT лиценца.</p>
+</section>
+<section lang="sk" data-l="sk">
+<h1>PORUMBEL</h1>
+<p class="tag">Poštový holub pre vaše skeny</p>
+<p>Automaticky prenáša fotografie nasnímané v aplikácii <b>Open Camera</b> do priečinka v počítači, pre každú snímaciu reláciu jeden podpriečinok, a každú dokončenú reláciu otvorí v <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Tri spôsoby prenosu, ktoré môžu fungovať spolu</b><ol><li><b>Wi‑Fi</b> — QR kód a stránka na nahrávanie v prehliadači alebo WebDAV pre synchronizačné aplikácie;</li><li><b>ADB</b> — nové fotografie sa preberajú priamo z priečinka fotoaparátu cez USB alebo Wi‑Fi;</li><li><b>synchronizovaný priečinok</b> — napríklad pomocou Syncthing.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Čo ešte robí</b><ul><li>Prestávka 90 sekúnd medzi fotografiami ukončí reláciu; LegatorOCR sa otvorí sám s načítaným priečinkom.</li><li>Žiadne duplikáty: raz prijatá fotografia sa nikdy neberie druhýkrát.</li><li>Kontroluje súbory (čisté názvy, skutočný obsah obrázka) a v sieti pýta heslo.</li><li>Ovládací panel v 8 jazykoch a <code>porumbel doctor</code> na diagnostiku.</li></ul></div>
+<div class="card"><b>Stiahnuť</b><p>Windows, macOS (Apple silicon a Intel) a Linux (x86_64, aarch64, i686, armv7; staticky zlinkované, takže bežia aj na starých distribúciách). <a href="https://github.com/chiuta/PORUMBEL/releases">Stránka vydaní</a> Android: súbor <code>PORUMBEL-android.apk</code> na stránke vydaní.</p><p class="alpha"><b>Alfa vydanie.</b> Protokol je otestovaný, ale ešte nie na skutočných telefónoch a skutočných synchronizačných aplikáciách — dajte nám vedieť, čo vidíte.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Návod krok za krokom (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.sk.md">Obmedzenia a bezpečnosť</a> · <a href="https://github.com/chiuta/PORUMBEL">Zdrojový kód</a></p>
+<p class="mut">Jeden malý program v Ruste, <b>žiadne knižnice tretích strán</b>. Bez účtu, bez cloudu; licencia MIT.</p>
+</section>
+<section lang="bg" data-l="bg">
+<h1>PORUMBEL</h1>
+<p class="tag">Пощенски гълъб за вашите сканирания</p>
+<p>Автоматично пренася снимките, направени с <b>Open Camera</b>, в папка на вашия компютър — по една подпапка за всяка сесия на снимане — и отваря всяка завършена сесия в <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Три начина за пренос, които могат да работят заедно</b><ol><li><b>Wi‑Fi</b> — QR код и страница за качване в браузъра или WebDAV за приложения за синхронизиране;</li><li><b>ADB</b> — новите снимки се теглят направо от папката на камерата през USB или Wi‑Fi;</li><li><b>синхронизирана папка</b> — например със Syncthing.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Какво още прави</b><ul><li>Пауза от 90 секунди между снимките завършва сесията; LegatorOCR се отваря сам със заредената папка.</li><li>Без дубликати: снимка, получена веднъж, никога не се взима втори път.</li><li>Проверява файловете (чисти имена, истинско съдържание на изображението) и иска парола в мрежата.</li><li>Контролен панел на 8 езика и <code>porumbel doctor</code> за диагностика.</li></ul></div>
+<div class="card"><b>Изтегляне</b><p>Windows, macOS (Apple silicon и Intel) и Linux (x86_64, aarch64, i686, armv7; статично свързани, така че работят и на стари дистрибуции). <a href="https://github.com/chiuta/PORUMBEL/releases">Страница с издания</a> Android: файлът <code>PORUMBEL-android.apk</code> на страницата с издания.</p><p class="alpha"><b>Алфа издание.</b> Протоколът е тестван, но още не на истински телефони и истински приложения за синхронизиране — кажете ни какво виждате.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Ръководство стъпка по стъпка (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.bg.md">Ограничения и сигурност</a> · <a href="https://github.com/chiuta/PORUMBEL">Изходен код</a></p>
+<p class="mut">Една малка програма на Rust, <b>без външни крейтове</b>. Без акаунт, без облак; лиценз MIT.</p>
+</section>
+<section lang="hr" data-l="hr">
+<h1>PORUMBEL</h1>
+<p class="tag">Poštanski golub za vaše skenove</p>
+<p>Automatski prenosi fotografije snimljene u aplikaciji <b>Open Camera</b> u mapu na vašem računalu, po jednu podmapu za svaku sesiju snimanja, i otvara svaku dovršenu sesiju u <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Tri načina prijenosa, koji mogu raditi zajedno</b><ol><li><b>Wi‑Fi</b> — QR kod i stranica za prijenos u pregledniku ili WebDAV za aplikacije za sinkronizaciju;</li><li><b>ADB</b> — nove se fotografije preuzimaju izravno iz mape kamere preko USB-a ili Wi‑Fi-ja;</li><li><b>sinkronizirana mapa</b> — na primjer pomoću Syncthinga.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Što još radi</b><ul><li>Stanka od 90 sekundi između fotografija završava sesiju; LegatorOCR se sam otvara s učitanom mapom.</li><li>Bez duplikata: fotografija primljena jednom nikad se ne uzima drugi put.</li><li>Provjerava datoteke (čisti nazivi, stvarni sadržaj slike) i traži lozinku na mreži.</li><li>Upravljačka ploča na 8 jezika i <code>porumbel doctor</code> za dijagnostiku.</li></ul></div>
+<div class="card"><b>Preuzimanje</b><p>Windows, macOS (Apple silicon i Intel) i Linux (x86_64, aarch64, i686, armv7; statički povezani, pa rade i na starim distribucijama). <a href="https://github.com/chiuta/PORUMBEL/releases">Stranica izdanja</a> Android: datoteka <code>PORUMBEL-android.apk</code> na stranici izdanja.</p><p class="alpha"><b>Alfa izdanje.</b> Protokol je testiran, ali još ne na stvarnim telefonima i stvarnim aplikacijama za sinkronizaciju — javite nam što vidite.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Vodič korak po korak (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.hr.md">Ograničenja i sigurnost</a> · <a href="https://github.com/chiuta/PORUMBEL">Izvorni kod</a></p>
+<p class="mut">Jedan mali program u Rustu, <b>bez paketa trećih strana</b>. Bez računa, bez oblaka; licencija MIT.</p>
+</section>
+<section lang="el" data-l="el">
+<h1>PORUMBEL</h1>
+<p class="tag">Ένα ταχυδρομικό περιστέρι για τις σαρώσεις σας</p>
+<p>Μεταφέρει αυτόματα τις φωτογραφίες που τραβήχτηκαν με το <b>Open Camera</b> σε έναν φάκελο στον υπολογιστή σας, έναν υποφάκελο για κάθε συνεδρία λήψης, και ανοίγει κάθε ολοκληρωμένη συνεδρία στο <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Τρεις τρόποι μεταφοράς, που μπορούν να λειτουργούν μαζί</b><ol><li><b>Wi‑Fi</b> — κωδικός QR και σελίδα μεταφόρτωσης στο πρόγραμμα περιήγησης ή WebDAV για εφαρμογές συγχρονισμού;</li><li><b>ADB</b> — οι νέες φωτογραφίες τραβιούνται απευθείας από τον φάκελο της κάμερας μέσω USB ή Wi‑Fi;</li><li><b>συγχρονισμένος φάκελος</b> — για παράδειγμα με το Syncthing.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Τι άλλο κάνει</b><ul><li>Μια παύση 90 δευτερολέπτων ανάμεσα στις φωτογραφίες ολοκληρώνει τη συνεδρία· το LegatorOCR ανοίγει από μόνο του με φορτωμένο τον φάκελο.</li><li>Χωρίς διπλότυπα: μια φωτογραφία που ελήφθη μία φορά δεν λαμβάνεται ποτέ ξανά.</li><li>Ελέγχει τα αρχεία (καθαρά ονόματα, πραγματικό περιεχόμενο εικόνας) και ζητά κωδικό πρόσβασης στο δίκτυο.</li><li>Πίνακας ελέγχου σε 8 γλώσσες και <code>porumbel doctor</code> για διαγνωστικά.</li></ul></div>
+<div class="card"><b>Λήψη</b><p>Windows, macOS (Apple silicon και Intel) και Linux (x86_64, aarch64, i686, armv7· με στατική σύνδεση, ώστε να τρέχουν και σε παλιές διανομές). <a href="https://github.com/chiuta/PORUMBEL/releases">Σελίδα εκδόσεων</a> Android: το αρχείο <code>PORUMBEL-android.apk</code> στη σελίδα εκδόσεων.</p><p class="alpha"><b>Έκδοση άλφα.</b> Το πρωτόκολλο έχει δοκιμαστεί, αλλά όχι ακόμη σε πραγματικά τηλέφωνα και πραγματικές εφαρμογές συγχρονισμού — πείτε μας τι βλέπετε.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Οδηγός βήμα προς βήμα (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.el.md">Όρια και ασφάλεια</a> · <a href="https://github.com/chiuta/PORUMBEL">Πηγαίος κώδικας</a></p>
+<p class="mut">Ένα μικρό πρόγραμμα σε Rust, <b>χωρίς crates τρίτων</b>. Χωρίς λογαριασμό, χωρίς cloud· άδεια MIT.</p>
+</section>
+<section lang="yi" data-l="yi" dir="rtl">
+<h1>PORUMBEL</h1>
+<p class="tag">א פּאָסט־טויב פֿאַר אײַערע סקאַנס</p>
+<p>טראָגט אויטאָמאַטיש פֿאָטאָס געמאַכט מיט <b>Open Camera</b> אין אַ פּאַפּקע אויף אײַער קאָמפּיוטער, איין אונטער־פּאַפּקע פֿאַר יעדער פֿאָטאָגראַפֿיר־סעסיע, און עפֿנט יעדע פֿאַרטיקע סעסיע אין <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>דרײַ וועגן פֿון איבערטראָג, וואָס קענען אַרבעטן צוזאַמען</b><ol><li><b>Wi‑Fi</b> — QR־קאָד און אַ בלעטערער־זײַט צום אַרויפֿלאָדן, אָדער WebDAV פֿאַר סינכראָניזאַציע־אַפּס;</li><li><b>ADB</b> — נײַע פֿאָטאָס ווערן גלײַך געצויגן פֿון דער קאַמערע־פּאַפּקע דורך USB אָדער Wi‑Fi;</li><li><b>סינכראָניזירטע פּאַפּקע</b> — למשל מיט Syncthing.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>וואָס נאָך עס טוט</b><ul><li>אַ פּאַוזע פֿון 90 סעקונדעס צווישן פֿאָטאָס ענדיקט די סעסיע; LegatorOCR עפֿנט זיך אַליין מיט דער פּאַפּקע אָנגעלאָדן.</li><li>קײן דופּליקאַטן: אַ פֿאָטאָ וואָס איז אַמאָל באַקומען ווערט קײנמאָל נישט צוויי מאָל גענומען.</li><li>קאָנטראָלירט פֿײַלן (ריינע נעמען, ממשותדיקער בילד־אינהאַלט) און פֿאַדערט אַ פּאַראָל אין נעץ.</li><li>קאָנטראָל־טאָוול אין 8 שפּראַכן, און <code>porumbel doctor</code> פֿאַר דיאַגנאָסטיק.</li></ul></div>
+<div class="card"><b>אַראָפּלאָדן</b><p>Windows, macOS (Apple silicon און Intel) און Linux (x86_64, aarch64, i686, armv7; סטאַטיש פֿאַרבונדן, דעריבער לויפֿן זיי אויך אויף אַלטע דיסטריבוציעס). <a href="https://github.com/chiuta/PORUMBEL/releases">זײַט מיט ווערסיעס</a> Android: די פֿײַל <code>PORUMBEL-android.apk</code> אויף דער זײַט מיט ווערסיעס.</p><p class="alpha"><b>אַלפֿאַ־ווערסיע.</b> דער פּראָטאָקאָל איז געטעסט, נאָר נאָך נישט אויף אמתע טעלעפֿאָנען און אמתע סינכראָניזאַציע־אַפּס — זאָגט אונדז וואָס איר זעט.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">שריט־בײַ־שריט אָנפֿירונג (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.yi.md">באַגרענעצונגען און זיכערהײט</a> · <a href="https://github.com/chiuta/PORUMBEL">מקור־קאָד</a></p>
+<p class="mut">איין קליין פּראָגראַם אין Rust, <b>אָן דריטע־זײַט ביבליאָטעקן</b>. אָן קאָנטו, אָן וואָלקן; MIT־ליצענץ.</p>
+</section>
+<section lang="cs" data-l="cs">
+<h1>PORUMBEL</h1>
+<p class="tag">Poštovní holub pro vaše skeny</p>
+<p>Automaticky přenáší fotografie pořízené v aplikaci <b>Open Camera</b> do složky v počítači, pro každou fotografovací relaci jednu podsložku, a každou hotovou relaci otevře v programu <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Tři způsoby přenosu, které mohou fungovat společně</b><ol><li><b>Wi‑Fi</b> — QR kód a stránka pro nahrávání v prohlížeči, nebo WebDAV pro synchronizační aplikace;</li><li><b>ADB</b> — nové fotografie se stahují přímo ze složky fotoaparátu přes USB nebo Wi‑Fi;</li><li><b>synchronizovaná složka</b> — například pomocí Syncthing.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Co dalšího umí</b><ul><li>Pauza 90 sekund mezi fotografiemi ukončí relaci; LegatorOCR se sám otevře s načtenou složkou.</li><li>Žádné duplicity: fotografie přijatá jednou se nikdy nevezme dvakrát.</li><li>Kontroluje soubory (čisté názvy, skutečný obsah obrázku) a v síti žádá heslo.</li><li>Ovládací panel v 8 jazycích a <code>porumbel doctor</code> pro diagnostiku.</li></ul></div>
+<div class="card"><b>Stažení</b><p>Windows, macOS (Apple silicon a Intel) a Linux (x86_64, aarch64, i686, armv7; staticky linkované, takže běží i na starých distribucích). <a href="https://github.com/chiuta/PORUMBEL/releases">Stránka vydání</a> Android: soubor <code>PORUMBEL-android.apk</code> na stránce vydání.</p><p class="alpha"><b>Verze alfa.</b> Protokol je otestován, ale zatím ne na skutečných telefonech a skutečných synchronizačních aplikacích — napište nám, co vidíte.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Podrobný návod (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.cs.md">Omezení a zabezpečení</a> · <a href="https://github.com/chiuta/PORUMBEL">Zdrojový kód</a></p>
+<p class="mut">Jeden malý program v Rustu, <b>žádné cizí knihovny</b>. Bez účtu, bez cloudu; licence MIT.</p>
+</section>
+<section lang="pl" data-l="pl">
+<h1>PORUMBEL</h1>
+<p class="tag">Gołąb pocztowy dla Twoich skanów</p>
+<p>Automatycznie przenosi zdjęcia zrobione w aplikacji <b>Open Camera</b> do folderu na komputerze, po jednym podfolderze na sesję zdjęciową, a każdą zakończoną sesję otwiera w programie <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Trzy sposoby przesyłania, które mogą działać razem</b><ol><li><b>Wi‑Fi</b> — kod QR i strona wysyłania w przeglądarce albo WebDAV dla aplikacji synchronizujących;</li><li><b>ADB</b> — nowe zdjęcia są pobierane prosto z folderu aparatu przez USB lub Wi‑Fi;</li><li><b>folder synchronizowany</b> — na przykład przez Syncthing.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Co jeszcze robi</b><ul><li>90-sekundowa przerwa między zdjęciami kończy sesję; LegatorOCR otwiera się sam z wczytanym folderem.</li><li>Bez duplikatów: zdjęcie odebrane raz nigdy nie jest pobierane drugi raz.</li><li>Sprawdza pliki (czyste nazwy, rzeczywista zawartość obrazu) i prosi o hasło w sieci.</li><li>Panel sterowania w 8 językach oraz <code>porumbel doctor</code> do diagnostyki.</li></ul></div>
+<div class="card"><b>Pobieranie</b><p>Windows, macOS (Apple silicon i Intel) oraz Linux (x86_64, aarch64, i686, armv7; łączone statycznie, więc działają także na starych dystrybucjach). <a href="https://github.com/chiuta/PORUMBEL/releases">Strona wydań</a> Android: plik <code>PORUMBEL-android.apk</code> na stronie wydań.</p><p class="alpha"><b>Wersja alfa.</b> Protokół jest przetestowany, ale jeszcze nie na prawdziwych telefonach i prawdziwych aplikacjach synchronizujących — napisz nam, co widzisz.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Przewodnik krok po kroku (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.pl.md">Ograniczenia i bezpieczeństwo</a> · <a href="https://github.com/chiuta/PORUMBEL">Kod źródłowy</a></p>
+<p class="mut">Jeden mały program w Rust, <b>bez zewnętrznych bibliotek</b>. Bez konta, bez chmury; licencja MIT.</p>
+</section>
+<section lang="hy" data-l="hy">
+<h1>PORUMBEL</h1>
+<p class="tag">Փոստային աղավնի ձեր սկաների համար</p>
+<p>Ավտոմատ կերպով փոխանցում է <b>Open Camera</b>-ով արված լուսանկարները համակարգչի թղթապանակ՝ նկարահանման յուրաքանչյուր սեսիայի համար մեկ ենթաթղթապանակով, և յուրաքանչյուր ավարտված սեսիա բացում է <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>-ում։</p>
+<div class="card"><b>Փոխանցման երեք եղանակ, որոնք կարող են աշխատել միասին</b><ol><li><b>Wi‑Fi</b> — QR կոդ և զննարկչով վերբեռնման էջ, կամ WebDAV համաժամեցման հավելվածների համար,</li><li><b>ADB</b> — նոր լուսանկարները քաշվում են անմիջապես տեսախցիկի թղթապանակից USB-ով կամ Wi‑Fi-ով,</li><li><b>համաժամեցված թղթապանակ</b> — օրինակ՝ Syncthing-ով։</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Էլ ինչ է անում</b><ul><li>Լուսանկարների միջև 90 վայրկյան դադարն ավարտում է սեսիան՝ LegatorOCR-ը ինքնին բացվում է բեռնված թղթապանակով։</li><li>Կրկնօրինակներ չկան՝ մեկ անգամ ստացված լուսանկարը երբեք երկու անգամ չի վերցվում։</li><li>Ստուգում է ֆայլերը (մաքուր անուններ, պատկերի իրական բովանդակություն) և ցանցում գաղտնաբառ է պահանջում։</li><li>Կառավարման վահանակ 8 լեզվով, և <code>porumbel doctor</code> ախտորոշման համար։</li></ul></div>
+<div class="card"><b>Ներբեռնում</b><p>Windows, macOS (Apple silicon և Intel) և Linux (x86_64, aarch64, i686, armv7՝ ստատիկ կապակցմամբ, ուստի աշխատում են նաև հին բաշխումների վրա)։ <a href="https://github.com/chiuta/PORUMBEL/releases">Թողարկումների էջ</a> Android՝ թողարկումների էջի <code>PORUMBEL-android.apk</code> ֆայլը։</p><p class="alpha"><b>Ալֆա թողարկում։</b> Արձանագրությունը փորձարկված է, բայց դեռ ոչ իրական հեռախոսների և իրական համաժամեցման հավելվածների վրա — ասեք մեզ, թե ինչ եք տեսնում։</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Քայլ առ քայլ ուղեցույց (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.hy.md">Սահմանափակումներ և անվտանգություն</a> · <a href="https://github.com/chiuta/PORUMBEL">Սկզբնական կոդ</a></p>
+<p class="mut">Մեկ փոքր ծրագիր Rust-ով, <b>առանց երրորդ կողմի գրադարանների</b>։ Առանց հաշվի, առանց ամպի, MIT արտոնագրով։</p>
+</section>
+<section lang="rue" data-l="rue">
+<h1>PORUMBEL</h1>
+<p class="tag">Поштовый голуб про ваши скены</p>
+<p>Автоматічно преносі фотографії, зробены зоз <b>Open Camera</b> до папкы на вашім компјутері, по єдну підпапку на кажду сесію фотографованя, а кажду закончену сесію отверат у <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Три способы преношеня, котры можу робити заєдно</b><ol><li><b>Wi‑Fi</b> — QR-код і сторінка про ладоване у переглядачу, або WebDAV про апликації синхронізації;</li><li><b>ADB</b> — нововы фотографії ся берут просто з папкы камеры через USB або Wi‑Fi;</li><li><b>синхронізована папка</b> — наприклад зоз Syncthing.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Цо ище робі</b><ul><li>Пауза од 90 секунд медзі фотографіями закончує сесію; LegatorOCR ся отвера сам зоз ладованов папков.</li><li>Бизз дуплікатох: фотографія, котра ся раз достала, ніґда ся не берё двараз.</li><li>Провірює датотекы (чісти назвы, правдзивый зміст образа) і пита лозинку на мрежі.</li><li>Контролна табла у 8 язиках, і <code>porumbel doctor</code> про діагностику.</li></ul></div>
+<div class="card"><b>Скачованє</b><p>Windows, macOS (Apple silicon і Intel) і Linux (x86_64, aarch64, i686, armv7; статічно звязаны, так же робя і на старых дистрибуціох). <a href="https://github.com/chiuta/PORUMBEL/releases">Страна з выдатками</a> Android: датотека <code>PORUMBEL-android.apk</code> на страні з выдатками.</p><p class="alpha"><b>Алфа-выдане.</b> Протокол є тестованый, але ище не на правдзивых телефонах і правдзивых апликаціях синхронізації — повцьте нам, цо видзице.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Порадник крок по кроку (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.rue.md">Обмеженя і безпека</a> · <a href="https://github.com/chiuta/PORUMBEL">Жридловый код</a></p>
+<p class="mut">Єдна мала програма у Rust, <b>без чуджіх пакетох</b>. Без конта, без хмары; ліценція MIT.</p>
+</section>
+<section lang="sq" data-l="sq">
+<h1>PORUMBEL</h1>
+<p class="tag">Pëllumb postar për skanimet tuaja</p>
+<p>Bart automatikisht fotot e bëra me <b>Open Camera</b> në një dosje në kompjuterin tuaj, një nëndosje për çdo seancë fotografimi, dhe çdo seancë të përfunduar e hap në <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Tri mënyra transferimi, që mund të punojnë së bashku</b><ol><li><b>Wi‑Fi</b> — kod QR dhe faqe ngarkimi në shfletues, ose WebDAV për aplikacionet e sinkronizimit;</li><li><b>ADB</b> — fotot e reja merren drejtpërdrejt nga dosja e kamerës përmes USB ose Wi‑Fi;</li><li><b>dosje e sinkronizuar</b> — për shembull me Syncthing.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Çfarë tjetër bën</b><ul><li>Një pushim 90 sekondash mes fotove e mbyll seancën; LegatorOCR hapet vetë me dosjen të ngarkuar.</li><li>Pa dyfishime: një foto e marrë një herë nuk merret kurrë dy herë.</li><li>Kontrollon skedarët (emra të pastër, përmbajtje reale imazhi) dhe kërkon fjalëkalim në rrjet.</li><li>Paneli i kontrollit në 8 gjuhë, dhe <code>porumbel doctor</code> për diagnostikim.</li></ul></div>
+<div class="card"><b>Shkarkimi</b><p>Windows, macOS (Apple silicon dhe Intel) dhe Linux (x86_64, aarch64, i686, armv7; të lidhura statikisht, prandaj punojnë edhe në shpërndarje të vjetra). <a href="https://github.com/chiuta/PORUMBEL/releases">Faqja e botimeve</a> Android: skedari <code>PORUMBEL-android.apk</code> në faqen e botimeve.</p><p class="alpha"><b>Botim alfa.</b> Protokolli është provuar, por ende jo në telefona të vërtetë dhe aplikacione sinkronizimi të vërteta — na tregoni çfarë shihni.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Udhëzues hap pas hapi (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.sq.md">Kufizimet dhe siguria</a> · <a href="https://github.com/chiuta/PORUMBEL">Kodi burimor</a></p>
+<p class="mut">Një program i vogël në Rust, <b>pa paketa të palëve të treta</b>. Pa llogari, pa cloud; licencë MIT.</p>
+</section>
+<section lang="mk" data-l="mk">
+<h1>PORUMBEL</h1>
+<p class="tag">Поштенски гулаб за вашите скенови</p>
+<p>Автоматски ги пренесува фотографиите снимени со <b>Open Camera</b> во папка на вашиот компјутер, по една потпапка за секоја сесија на снимање, а секоја завршена сесија ја отвора во <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Три начини на пренос, кои можат да работат заедно</b><ol><li><b>Wi‑Fi</b> — QR-код и страница за качување во прелистувач, или WebDAV за апликации за синхронизација;</li><li><b>ADB</b> — новите фотографии се повлекуваат директно од папката на камерата преку USB или Wi‑Fi;</li><li><b>синхронизирана папка</b> — на пример со Syncthing.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Што друго прави</b><ul><li>Пауза од 90 секунди меѓу фотографиите ја завршува сесијата; LegatorOCR се отвора сам со вчитана папка.</li><li>Без дупликати: фотографија примена еднаш никогаш не се презема двапати.</li><li>Ги проверува датотеките (чисти имиња, вистинска содржина на слика) и бара лозинка на мрежата.</li><li>Контролна табла на 8 јазици, и <code>porumbel doctor</code> за дијагностика.</li></ul></div>
+<div class="card"><b>Преземање</b><p>Windows, macOS (Apple silicon и Intel) и Linux (x86_64, aarch64, i686, armv7; статички поврзани, па работат и на стари дистрибуции). <a href="https://github.com/chiuta/PORUMBEL/releases">Страница со изданија</a> Android: датотеката <code>PORUMBEL-android.apk</code> на страницата со изданија.</p><p class="alpha"><b>Алфа издание.</b> Протоколот е тестиран, но сè уште не на вистински телефони и вистински апликации за синхронизација — кажете ни што гледате.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Упатство чекор по чекор (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.mk.md">Ограничувања и безбедност</a> · <a href="https://github.com/chiuta/PORUMBEL">Изворен код</a></p>
+<p class="mut">Една мала програма во Rust, <b>без надворешни пакети</b>. Без сметка, без облак; лиценца MIT.</p>
+</section>
+<section lang="eo" data-l="eo">
+<h1>PORUMBEL</h1>
+<p class="tag">Poŝtkolombo por viaj skanaĵoj</p>
+<p>Aŭtomate portas fotojn faritajn per <b>Open Camera</b> en dosierujon de via komputilo, po unu subdosierujo por ĉiu foto-sesio, kaj malfermas ĉiun finitan sesion en <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Tri manieroj de transigo, kiuj povas funkcii kune</b><ol><li><b>Wi‑Fi</b> — QR-kodo kaj retumila alŝuta paĝo, aŭ WebDAV por sinkronigaj aplikaĵoj;</li><li><b>ADB</b> — novaj fotoj estas tirataj rekte el la dosierujo de la fotilo per USB aŭ Wi‑Fi;</li><li><b>sinkronigita dosierujo</b> — ekzemple per Syncthing.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Kion ĝi ankoraŭ faras</b><ul><li>Paŭzo de 90 sekundoj inter fotoj finas la sesion; LegatorOCR malfermiĝas mem kun la dosierujo ŝargita.</li><li>Neniuj duoblaĵoj: foto ricevita unufoje neniam estas prenata dufoje.</li><li>Kontrolas dosierojn (puraj nomoj, vera bilda enhavo) kaj postulas pasvorton en la reto.</li><li>Stirpanelo en 8 lingvoj, kaj <code>porumbel doctor</code> por diagnozo.</li></ul></div>
+<div class="card"><b>Elŝuto</b><p>Windows, macOS (Apple silicon kaj Intel) kaj Linukso (x86_64, aarch64, i686, armv7; statike ligitaj, do ili funkcias ankaŭ en malnovaj distribuoj). <a href="https://github.com/chiuta/PORUMBEL/releases">Paĝo de eldonoj</a> Android: la dosiero <code>PORUMBEL-android.apk</code> en la paĝo de eldonoj.</p><p class="alpha"><b>Alfa-eldono.</b> La protokolo estas testita, sed ankoraŭ ne per veraj telefonoj kaj veraj sinkronigaj aplikaĵoj — diru al ni, kion vi vidas.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Paŝo-post-paŝa gvidilo (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.eo.md">Limoj kaj sekureco</a> · <a href="https://github.com/chiuta/PORUMBEL">Fontkodo</a></p>
+<p class="mut">Unu eta programo en Rust, <b>sen eksteraj pakaĵoj</b>. Sen konto, sen nubo; licenco MIT.</p>
+</section>
+<section lang="la" data-l="la">
+<h1>PORUMBEL</h1>
+<p class="tag">Columba tabellaria pro tuis imaginibus scrutatis</p>
+<p>Imagines per <b>Open Camera</b> captas in plicam computatri tui sponte transfert, singulas subplicas singulis sessionibus photographicis, et unamquamque sessionem perfectam aperit in <a href="https://legatorocr.chiuta.ro">LegatorOCR</a>.</p>
+<div class="card"><b>Tres viae transferendi, quae simul operari possunt</b><ol><li><b>Wi‑Fi</b> — codex QR et pagina oneranda in navigatro, vel WebDAV pro applicationibus synchronizandis;</li><li><b>ADB</b> — novae imagines directe ex plica camerae per USB vel Wi‑Fi trahuntur;</li><li><b>plica synchronizata</b> — exempli gratia cum Syncthing.</li></ol></div>
+<pre>porumbel                                  # first run: creates the settings and starts the server
+porumbel qr                               # QR code for the phone
+porumbel --adb                            # or: pull the photos over ADB
+porumbel --watch ~/Syncthing/OpenCamera   # or: watch a synced folder
+porumbel doctor                           # if something does not work: diagnostics</pre>
+<div class="card"><b>Quid praeterea faciat</b><ul><li>Intermissio 90 secundorum inter imagines sessionem finit; LegatorOCR sponte aperitur cum plica onerata.</li><li>Nulla duplicata: imago semel recepta numquam bis accipitur.</li><li>Fasciculos examinat (nomina pura, verum contentum imaginis) et in rete tesseram poscit.</li><li>Tabula regendi in 8 linguis, et <code>porumbel doctor</code> ad diagnosin.</li></ul></div>
+<div class="card"><b>Deonerare</b><p>Windows, macOS (Apple silicon et Intel) et Linux (x86_64, aarch64, i686, armv7; statice conexa, itaque etiam in distributionibus veteribus currunt). <a href="https://github.com/chiuta/PORUMBEL/releases">Pagina emissionum</a> Android: fasciculus <code>PORUMBEL-android.apk</code> in pagina emissionum.</p><p class="alpha"><b>Emissio alpha.</b> Protocollum probatum est, sed nondum in telephonis veris et applicationibus synchronizandis veris — dic nobis quid videas.</p></div>
+<p class="links"><a href="https://github.com/chiuta/PORUMBEL/blob/main/docs/SETUP.md">Ductus gradatim (Open Camera)</a> · <a href="https://github.com/chiuta/PORUMBEL/blob/main/README.la.md">Fines et securitas</a> · <a href="https://github.com/chiuta/PORUMBEL">Codex fontis</a></p>
+<p class="mut">Unum parvum programma in Rust, <b>sine bibliothecis alienis</b>. Sine ratione, sine nube; licentia MIT.</p>
+</section>
 </main>
 <script>
 (function(){
- var L=["ro","en","fr","it","es","pt","de","hu"],TI={"ro":"PORUMBEL — pozele din Open Camera, direct în LegatorOCR","en":"PORUMBEL — Open Camera photos, straight into LegatorOCR","fr":"PORUMBEL — les photos d'Open Camera, directement dans LegatorOCR","it":"PORUMBEL — le foto di Open Camera, direttamente in LegatorOCR","es":"PORUMBEL — las fotos de Open Camera, directas a LegatorOCR","pt":"PORUMBEL — as fotos do Open Camera, direto para o LegatorOCR","de":"PORUMBEL — Open-Camera-Fotos direkt in LegatorOCR","hu":"PORUMBEL — az Open Camera fotói közvetlenül a LegatorOCR-be"},DE={"ro":"Duce automat pozele făcute cu Open Camera în folderul de pe calculator și le deschide în LegatorOCR. Rust, fără dependențe, fără cloud.","en":"Automatically moves photos taken with Open Camera into a folder on your computer and opens them in LegatorOCR. Rust, no dependencies, no cloud.","fr":"Envoie automatiquement les photos prises avec Open Camera dans un dossier de l'ordinateur et les ouvre dans LegatorOCR. Rust, sans dépendances, sans cloud.","it":"Sposta automaticamente le foto scattate con Open Camera in una cartella del computer e le apre in LegatorOCR. Rust, senza dipendenze, senza cloud.","es":"Mueve automáticamente las fotos hechas con Open Camera a una carpeta del ordenador y las abre en LegatorOCR. Rust, sin dependencias, sin nube.","pt":"Move automaticamente as fotos tiradas com o Open Camera para uma pasta do computador e abre-as no LegatorOCR. Rust, sem dependências, sem nuvem.","de":"Überträgt mit Open Camera aufgenommene Fotos automatisch in einen Ordner auf dem Computer und öffnet sie in LegatorOCR. Rust, ohne Abhängigkeiten, ohne Cloud.","hu":"Az Open Camerával készült fotókat automatikusan a számítógép egy mappájába viszi, és megnyitja a LegatorOCR-ben. Rust, függőségek nélkül, felhő nélkül."};
+ var L=["ro","en","fr","it","es","pt","de","hu","uk","rmy","tr","crh","ru","sr","sk","bg","hr","el","yi","cs","pl","hy","rue","sq","mk","eo","la"],TI={"ro":"PORUMBEL — pozele din Open Camera, direct în LegatorOCR","en":"PORUMBEL — Open Camera photos, straight into LegatorOCR","fr":"PORUMBEL — les photos d'Open Camera, directement dans LegatorOCR","it":"PORUMBEL — le foto di Open Camera, direttamente in LegatorOCR","es":"PORUMBEL — las fotos de Open Camera, directas a LegatorOCR","pt":"PORUMBEL — as fotos do Open Camera, direto para o LegatorOCR","de":"PORUMBEL — Open-Camera-Fotos direkt in LegatorOCR","hu":"PORUMBEL — az Open Camera fotói közvetlenül a LegatorOCR-be","uk":"PORUMBEL — фото з Open Camera просто в LegatorOCR","rmy":"PORUMBEL — fotografiji andar Open Camera, pe direkto ando LegatorOCR","tr":"PORUMBEL — Open Camera fotoğrafları doğrudan LegatorOCR'a","crh":"PORUMBEL — Open Camera fotoğrafları toğrudan LegatorOCR'ğa","ru":"PORUMBEL — фото из Open Camera прямо в LegatorOCR","sr":"PORUMBEL — фотографије из Open Camera право у LegatorOCR","sk":"PORUMBEL — fotografie z Open Camera priamo do LegatorOCR","bg":"PORUMBEL — снимки от Open Camera направо в LegatorOCR","hr":"PORUMBEL — fotografije iz Open Camera izravno u LegatorOCR","el":"PORUMBEL — φωτογραφίες Open Camera, απευθείας στο LegatorOCR","yi":"PORUMBEL — Open Camera פֿאָטאָס, גלײַך אין LegatorOCR","cs":"PORUMBEL — Fotografie z Open Camera rovnou do LegatorOCR","pl":"PORUMBEL — Zdjęcia z Open Camera prosto do LegatorOCR","hy":"PORUMBEL — Open Camera-ի լուսանկարները՝ ուղիղ LegatorOCR-ում","rue":"PORUMBEL — Фотографії з Open Camera просто до LegatorOCR","sq":"PORUMBEL — Fotot e Open Camera, drejt e në LegatorOCR","mk":"PORUMBEL — Фотографии од Open Camera, директно во LegatorOCR","eo":"PORUMBEL — Fotoj de Open Camera rekte en LegatorOCR","la":"PORUMBEL — Imagines ex Open Camera directe in LegatorOCR"},DE={"ro":"Duce automat pozele făcute cu Open Camera în folderul de pe calculator și le deschide în LegatorOCR. Rust, fără dependențe, fără cloud.","en":"Automatically moves photos taken with Open Camera into a folder on your computer and opens them in LegatorOCR. Rust, no dependencies, no cloud.","fr":"Envoie automatiquement les photos prises avec Open Camera dans un dossier de l'ordinateur et les ouvre dans LegatorOCR. Rust, sans dépendances, sans cloud.","it":"Sposta automaticamente le foto scattate con Open Camera in una cartella del computer e le apre in LegatorOCR. Rust, senza dipendenze, senza cloud.","es":"Mueve automáticamente las fotos hechas con Open Camera a una carpeta del ordenador y las abre en LegatorOCR. Rust, sin dependencias, sin nube.","pt":"Move automaticamente as fotos tiradas com o Open Camera para uma pasta do computador e abre-as no LegatorOCR. Rust, sem dependências, sem nuvem.","de":"Überträgt mit Open Camera aufgenommene Fotos automatisch in einen Ordner auf dem Computer und öffnet sie in LegatorOCR. Rust, ohne Abhängigkeiten, ohne Cloud.","hu":"Az Open Camerával készült fotókat automatikusan a számítógép egy mappájába viszi, és megnyitja a LegatorOCR-ben. Rust, függőségek nélkül, felhő nélkül.","uk":"Автоматично переміщує фото, зроблені в Open Camera, у теку на вашому комп’ютері та відкриває їх у LegatorOCR. Rust, без залежностей, без хмари.","rmy":"Mutavel korkoro e fotografiji lime ando Open Camera ande jekh papka pe tumaro kompjuteri thaj putrel len ando LegatorOCR. Rust, bi dependenciji, bi cloud.","tr":"Open Camera ile çekilen fotoğrafları otomatik olarak bilgisayarınızdaki bir klasöre taşır ve LegatorOCR'da açar. Rust, bağımlılık yok, bulut yok.","crh":"Open Camera ile çekilgen fotoğraflarnı avtomatik surette kompyuteriñizdeki klasörge taşıy ve LegatorOCR'da aça. Rust, bağımlılıq yoq, bulut yoq.","ru":"Автоматически перемещает фото, сделанные в Open Camera, в папку на вашем компьютере и открывает их в LegatorOCR. Rust, без зависимостей, без облака.","sr":"Аутоматски премешта фотографије снимљене у Open Camera у фолдер на вашем рачунару и отвара их у LegatorOCR. Rust, без зависности, без облака.","sk":"Automaticky presúva fotografie nasnímané v Open Camera do priečinka v počítači a otvára ich v LegatorOCR. Rust, bez závislostí, bez cloudu.","bg":"Автоматично премества снимките, направени с Open Camera, в папка на вашия компютър и ги отваря в LegatorOCR. Rust, без зависимости, без облак.","hr":"Automatski premješta fotografije snimljene u Open Camera u mapu na vašem računalu i otvara ih u LegatorOCR. Rust, bez ovisnosti, bez oblaka.","el":"Μεταφέρει αυτόματα τις φωτογραφίες που τραβήχτηκαν με το Open Camera σε έναν φάκελο στον υπολογιστή σας και τις ανοίγει στο LegatorOCR. Rust, χωρίς εξαρτήσεις, χωρίς cloud.","yi":"באַוועגט אויטאָמאַטיש פֿאָטאָס געמאַכט מיט Open Camera אין אַ פּאַפּקע אויף אײַער קאָמפּיוטער און עפֿנט זיי אין LegatorOCR. Rust, אָן אָפּהענגיקײטן, אָן וואָלקן.","cs":"Automaticky přesouvá fotografie pořízené aplikací Open Camera do složky v počítači a otevírá je v LegatorOCR. Rust, bez závislostí, bez cloudu.","pl":"Automatycznie przenosi zdjęcia zrobione w Open Camera do folderu na komputerze i otwiera je w LegatorOCR. Rust, bez zależności, bez chmury.","hy":"Ավտոմատ տեղափոխում է Open Camera-ով արված լուսանկարները համակարգչի թղթապանակ և բացում դրանք LegatorOCR-ում։ Rust, առանց կախվածությունների, առանց ամպի։","rue":"Автоматічно преносі фотографії, зробены зоз Open Camera, до папкы на компјутері і отверат їх у LegatorOCR. Rust, без залежносцох, без хмары.","sq":"Zhvendos automatikisht fotot e bëra me Open Camera në një dosje në kompjuterin tuaj dhe i hap në LegatorOCR. Rust, pa varësi, pa cloud.","mk":"Автоматски ги преместува фотографиите снимени со Open Camera во папка на вашиот компјутер и ги отвора во LegatorOCR. Rust, без зависности, без облак.","eo":"Aŭtomate movas fotojn faritajn per Open Camera en dosierujon de via komputilo kaj malfermas ilin en LegatorOCR. Rust, sen dependecoj, sen nubo.","la":"Imagines per Open Camera captas sponte in plicam computatri movet et in LegatorOCR aperit. Rust, sine dependentiis, sine nube."};
  function pick(){
   var h=(location.hash||"").slice(1);if(L.indexOf(h)>=0)return h;
   var n=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"ro"]);
@@ -169,7 +454,7 @@ porumbel doctor                           # ha valami nem megy: diagnosztika</pr
   for(var i=0;i<s.length;i++)s[i].className=s[i].getAttribute("data-l")===k?"on":"";
   var a=document.querySelectorAll("nav a");
   for(var j=0;j<a.length;j++)a[j].setAttribute("aria-current",a[j].getAttribute("data-go")===k?"true":"false");
-  document.documentElement.lang=k;document.title=TI[k];
+  document.documentElement.lang=k;document.documentElement.dir=k==="yi"?"rtl":"ltr";document.title=TI[k];
   var m=document.querySelector('meta[name=description]');if(m)m.setAttribute("content",DE[k]);
  }
  window.addEventListener("hashchange",function(){show(pick())});
