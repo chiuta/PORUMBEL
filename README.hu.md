@@ -25,7 +25,7 @@ Teljes beállítások, korlátok és lépésenkénti útmutatók: [README.md](RE
 
 ## Licenc
 
-MIT — [LICENSE](LICENSE). © 2026 Alexio.
+Apache-2.0 — [LICENSE](LICENSE). © 2026 Alexio.
 
 
 ## Automatikus működés

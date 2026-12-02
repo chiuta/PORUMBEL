@@ -118,7 +118,7 @@ against a stand-in `legatorocr-gui`.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). © 2026 Alexio.
+Apache-2.0 — see [LICENSE](LICENSE). © 2026 Alexio.
 
 
 ## Automatic operation

@@ -25,7 +25,7 @@ Definições completas, limites e guias passo a passo: [README.md](README.md) e 
 
 ## Licença
 
-MIT — [LICENSE](LICENSE). © 2026 Alexio.
+Apache-2.0 — [LICENSE](LICENSE). © 2026 Alexio.
 
 
 ## Funcionamento automático

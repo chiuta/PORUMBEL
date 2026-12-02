@@ -25,7 +25,7 @@ Alle Einstellungen, Grenzen und Schritt-für-Schritt-Anleitungen: [README.md](RE
 
 ## Lizenz
 
-MIT — [LICENSE](LICENSE). © 2026 Alexio.
+Apache-2.0 — [LICENSE](LICENSE). © 2026 Alexio.
 
 
 ## Automatischer Betrieb

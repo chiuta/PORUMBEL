@@ -99,7 +99,7 @@ python3 tools/check-qr.py      # codul QR față de un cititor independent (pip 
 
 ## Licență
 
-MIT — vezi [LICENSE](LICENSE). © 2026 Alexio.
+Apache-2.0 — vezi [LICENSE](LICENSE). © 2026 Alexio.
 
 
 ## Funcționare automată

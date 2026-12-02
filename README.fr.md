@@ -25,7 +25,7 @@ Réglages complets, limites et guides pas à pas : [README.md](README.md) et [do
 
 ## Licence
 
-MIT — [LICENSE](LICENSE). © 2026 Alexio.
+Apache-2.0 — [LICENSE](LICENSE). © 2026 Alexio.
 
 
 ## Fonctionnement automatique
