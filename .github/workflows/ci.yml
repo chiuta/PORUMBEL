@@ -24,6 +24,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: latest
+          check-latest: true
       - run: node tools/check-panel.mjs
       - name: QR encoder against an independent decoder
         if: matrix.os == 'ubuntu-26.04'
