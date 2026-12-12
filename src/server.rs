@@ -201,8 +201,28 @@ fn read_request<R: BufRead>(r: &mut R) -> io::Result<Option<Req>> {
             ));
         }
         if let Some((k, v)) = l.split_once(':') {
-            headers.insert(k.trim().to_ascii_lowercase(), v.trim().to_string());
+            let k = k.trim().to_ascii_lowercase();
+            let v = v.trim().to_string();
+            // Two different Content-Length / Transfer-Encoding / Authorization values are the
+            // classic request-smuggling ambiguity: refuse instead of letting the last one win.
+            if matches!(
+                k.as_str(),
+                "content-length" | "transfer-encoding" | "authorization" | "host"
+            ) && headers.get(&k).is_some_and(|old| *old != v)
+            {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    "conflicting duplicate header",
+                ));
+            }
+            headers.insert(k, v);
         }
+    }
+    if headers.contains_key("content-length") && headers.contains_key("transfer-encoding") {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "both Content-Length and Transfer-Encoding",
+        ));
     }
     // absolute-form targets: http://host/path
     let target = match target.find("://") {

@@ -586,3 +586,48 @@ fn mutated_valid_requests_never_break_the_server() {
     assert_eq!(put(a, "/dav/after.jpg", &jpeg(9, 3)), 201);
     let _ = fs::remove_dir_all(dir);
 }
+
+#[test]
+fn conflicting_framing_headers_are_refused_not_resolved() {
+    let dir = tmpdir("smuggle");
+    let (_hub, a) = start(cfg(&dir));
+    let body = jpeg(10, 7);
+    let mk = |extra: &str| {
+        let mut raw =
+            format!("PUT /dav/s.jpg HTTP/1.1\r\nHost: x\r\nConnection: close\r\n{AUTH}{extra}\r\n")
+                .into_bytes();
+        raw.extend_from_slice(&body);
+        raw
+    };
+    // two different lengths: the last one used to win silently
+    let n = body.len();
+    let r = http(
+        a,
+        &mk(&format!("Content-Length: 4\r\nContent-Length: {n}\r\n")),
+    );
+    assert!(
+        r.0 == 400 || r.0 == 0,
+        "conflicting Content-Length gave {}",
+        r.0
+    );
+    // Content-Length together with Transfer-Encoding
+    let r = http(
+        a,
+        &mk(&format!(
+            "Content-Length: {n}\r\nTransfer-Encoding: chunked\r\n"
+        )),
+    );
+    assert!(r.0 == 400 || r.0 == 0, "CL + TE gave {}", r.0);
+    assert_eq!(
+        files_under(&dir).len(),
+        0,
+        "nothing may be stored from an ambiguous request"
+    );
+    // the same value repeated is harmless and still works
+    let r = http(
+        a,
+        &mk(&format!("Content-Length: {n}\r\nContent-Length: {n}\r\n")),
+    );
+    assert_eq!(r.0, 201);
+    let _ = fs::remove_dir_all(dir);
+}
