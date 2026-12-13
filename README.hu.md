@@ -8,6 +8,8 @@
 
 Automatikusan átviszi a telefonon az **Open Camera** alkalmazással készült fotókat a számítógép egy mappájába, fényképezési munkamenetenként egy almappába, és minden lezárt munkamenetet megnyit a **[LegatorOCR](https://github.com/chiuta/LegatorOCR)**-ben. Egyetlen kis program, **külső könyvtárak nélkül**, Windowsra / macOS-re / Linuxra. Nincs fiók, nincs felhő.
 
+> **Figyelem: titkosítatlan HTTP.** A Wi-Fi mód a tokent és a fotókat titkosítatlanul küldi a helyi hálózaton. Csak megbízható hálózaton használja, soha nyilvános Wi-Fi-n; egyébként ADB mód, szinkronizált mappa vagy `bind = 127.0.0.1`.
+
 ## Gyors kezdés
 
 1. Futtassa egyszer a `porumbel` programot: létrehozza a beállításfájlt (az útvonalat kiírja) egy véletlenszerű tokennel, és elindítja a helyi szervert. A LegatorOCR-t automatikusan megtalálja, ha a `legatorocr-gui` a PORUMBEL mellett vagy a `PATH`-ban van (különben `launch =`).

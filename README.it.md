@@ -8,6 +8,8 @@
 
 Porta automaticamente le foto scattate con **Open Camera** sul telefono in una cartella del computer, una sottocartella per sessione di scatto, e apre ogni sessione conclusa in **[LegatorOCR](https://github.com/chiuta/LegatorOCR)**. Un solo piccolo programma, **senza librerie esterne**, per Windows / macOS / Linux. Nessun account, nessun cloud.
 
+> **Attenzione: HTTP non cifrato.** La modalità Wi-Fi invia token e foto senza cifratura sulla rete locale. Usatela solo su una rete fidata, mai su Wi-Fi pubblico; altrimenti modalità ADB, cartella sincronizzata o `bind = 127.0.0.1`.
+
 ## Avvio rapido
 
 1. Eseguite `porumbel` una volta: crea il file delle impostazioni (il percorso viene mostrato) con un token casuale e avvia il server locale. LegatorOCR viene trovato automaticamente se `legatorocr-gui` è accanto a PORUMBEL o nel `PATH` (altrimenti `launch =`).

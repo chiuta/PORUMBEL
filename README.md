@@ -20,6 +20,8 @@ nothing leaves your network.
  └──────────────┘   ③ synced folder (Syncthing…)  ─┘            (one folder per session)
 ```
 
+> **Warning: plain HTTP.** Wi-Fi mode sends the token and your photos unencrypted over the local network. Use it only on a network you trust (home, your own hotspot), never on public Wi-Fi; otherwise use ADB mode, a synced folder, or `bind = 127.0.0.1`.
+
 ## Quick start
 
 1. Run `porumbel` once. It creates its settings file (the path is printed) with a random access token

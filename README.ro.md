@@ -19,6 +19,8 @@ nimic nu iese din rețeaua ta.
  └──────────────┘   ③ folder sincronizat (Syncthing…)     ─┘            (un folder pe sesiune)
 ```
 
+> **Atenție: HTTP necriptat.** Modul Wi-Fi trimite tokenul și pozele necriptat prin rețeaua locală. Folosiți-l doar într-o rețea de încredere (acasă, hotspot propriu), niciodată pe Wi-Fi public; altfel folosiți modul ADB, un folder sincronizat sau `bind = 127.0.0.1`.
+
 ## Pornire rapidă
 
 1. Rulați `porumbel` o dată. Creează fișierul de setări (calea se afișează) cu un token de acces aleator și
