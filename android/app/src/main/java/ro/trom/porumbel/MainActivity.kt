@@ -2,6 +2,7 @@ package ro.trom.porumbel
 
 import android.Manifest
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
@@ -26,11 +27,28 @@ class MainActivity : Activity() {
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); handle(i) }
 
     private fun handle(i: Intent?) {
-        val d = i?.dataString
-        if (d != null) {
-            val p = Logic.parsePair(d)
-            if (p != null) { store.save(p); store.lastId = -1; go() } else info.setText(R.string.bad_link)
-        }
+        val d = i?.dataString ?: return
+        i.data = null // handled once: a rotation must not ask again
+        val p = Logic.parsePair(d)
+        if (p == null) { info.setText(R.string.bad_link); return }
+        confirmPair(p)
+    }
+
+    /**
+     * A porumbel://pair link can be opened by any web page or app, and pairing decides where every new photo goes:
+     * nothing is saved until the user has seen the destination and agreed.
+     */
+    private fun confirmPair(p: Pairing) {
+        val where = if (p.host.isEmpty()) getString(R.string.pair_auto) else "${p.host}:${p.port}"
+        val msg = StringBuilder(getString(R.string.pair_ask, where))
+        if (!Logic.isLocalHost(p.host)) msg.append("\n\n").append(getString(R.string.pair_remote))
+        if (store.paired) msg.append("\n\n").append(getString(R.string.pair_replace))
+        AlertDialog.Builder(this)
+            .setTitle(R.string.pair_title)
+            .setMessage(msg)
+            .setPositiveButton(R.string.pair_yes) { _, _ -> store.save(p); store.lastId = -1; go() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun go() {

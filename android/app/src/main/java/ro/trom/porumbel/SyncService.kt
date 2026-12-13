@@ -74,6 +74,9 @@ class SyncService : Service() {
 
     private fun pass() {
         if (!store.paired) { show(getString(R.string.not_paired)); return }
+        // A fresh pairing resets lastId to -1 while this service may already be running: start from the newest
+        // photo (as onCreate does), otherwise "_ID > -1" would upload the whole gallery to the newly paired computer.
+        if (store.lastId < 0) store.lastId = newestId()
         val rows = ArrayList<Triple<Long, String, Long>>()
         contentResolver.query(
             MediaStore.Images.Media.EXTERNAL_CONTENT_URI,

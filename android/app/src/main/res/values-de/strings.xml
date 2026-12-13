@@ -10,4 +10,10 @@
     <string name="bad_link">Ungültiger Kopplungslink</string>
     <string name="start">Starten</string>
     <string name="need_photos">Für den Upload wird Zugriff auf die Fotos benötigt</string>
+    <string name="pair_title">Telefon mit diesem Computer koppeln?</string>
+    <string name="pair_ask">Neue Fotos werden an %1$s gesendet.</string>
+    <string name="pair_auto">den in Ihrem WLAN gefundenen Computer</string>
+    <string name="pair_remote">Achtung: Diese Adresse liegt nicht in Ihrem lokalen Netzwerk. Fahren Sie nur fort, wenn Sie den Link in Ihrem eigenen PORUMBEL-Panel geöffnet haben.</string>
+    <string name="pair_replace">Dies ersetzt die aktuelle Kopplung.</string>
+    <string name="pair_yes">Koppeln</string>
 </resources>

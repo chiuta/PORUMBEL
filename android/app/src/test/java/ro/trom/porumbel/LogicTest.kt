@@ -13,6 +13,14 @@ class LogicTest {
         assertNull(Logic.parsePair("porumbel://pair?id=abc&p=80"))
         assertNull(Logic.parsePair("http://pair?id=a&p=1&t=x"))
     }
+    @Test fun localHosts() {
+        for (h in listOf("", "192.168.1.5", "10.0.0.2", "172.16.0.1", "172.31.255.254", "169.254.3.4", "127.0.0.1", "100.64.0.1",
+            "birou", "birou.local", "PC.LAN", "nas.home.arpa", "fe80::1", "fd12:3456::1", "[::1]"))
+            assertTrue(h, Logic.isLocalHost(h))
+        for (h in listOf("203.0.113.7", "8.8.8.8", "172.32.0.1", "192.169.1.1", "100.128.0.1", "evil.example", "192.168.1.5.evil.example",
+            "local.evil.example", "167772161", "10.1", "0x0a.0.0.1", "0x0a000001", "10.0.0.256", "2001:db8::1", "a b", "10.0.0.1@evil.example"))
+            assertFalse(h, Logic.isLocalHost(h))
+    }
     @Test fun beacon() {
         assertEquals(Pair("abc", 8750), Logic.parseBeacon("PORUMBEL1 abc 8750\n"))
         assertNull(Logic.parseBeacon("PORUMBEL2 abc 8750"))

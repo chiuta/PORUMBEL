@@ -10,4 +10,10 @@
     <string name="bad_link">Invalid pairing link</string>
     <string name="start">Start</string>
     <string name="need_photos">Photo access is needed to upload pictures</string>
+    <string name="pair_title">Pair with this computer?</string>
+    <string name="pair_ask">New photos will be sent to %1$s.</string>
+    <string name="pair_auto">the computer found on your Wi-Fi</string>
+    <string name="pair_remote">Warning: this address is not on your local network. Continue only if you opened the link from your own PORUMBEL panel.</string>
+    <string name="pair_replace">This replaces the current pairing.</string>
+    <string name="pair_yes">Pair</string>
 </resources>

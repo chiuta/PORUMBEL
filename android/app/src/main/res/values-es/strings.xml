@@ -10,4 +10,10 @@
     <string name="bad_link">Enlace de emparejamiento no válido</string>
     <string name="start">Iniciar</string>
     <string name="need_photos">Se necesita acceso a las fotos para enviarlas</string>
+    <string name="pair_title">¿Vincular el teléfono con este ordenador?</string>
+    <string name="pair_ask">Las fotos nuevas se enviarán a %1$s.</string>
+    <string name="pair_auto">el ordenador encontrado en tu Wi-Fi</string>
+    <string name="pair_remote">Atención: esta dirección no está en tu red local. Continúa solo si abriste el enlace desde tu propio panel de PORUMBEL.</string>
+    <string name="pair_replace">Esto sustituye la vinculación actual.</string>
+    <string name="pair_yes">Vincular</string>
 </resources>

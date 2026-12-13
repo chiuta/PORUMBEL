@@ -23,6 +23,30 @@ object Logic {
         return Pairing(id, q["h"] ?: "", port, token)
     }
 
+    /**
+     * Is [host] on the local network? True for an empty host (the computer is then found by its beacon), a private,
+     * link-local, loopback or carrier-grade-NAT address, a single-label name and names ending in .local/.lan/.home.arpa.
+     * A pairing link can come from any web page, so anything else is shown to the user with a warning.
+     */
+    fun isLocalHost(host: String): Boolean {
+        val h = host.trim().trim('[', ']').lowercase()
+        if (h.isEmpty()) return true
+        if (h.contains(':')) return h == "::1" || h.startsWith("fe8") || h.startsWith("fe9") || h.startsWith("fea") ||
+            h.startsWith("feb") || h.startsWith("fc") || h.startsWith("fd")
+        val p = h.split('.')
+        if (p.all { it.isNotEmpty() && it.all { c -> c in '0'..'9' } }) {
+            // only the plain dotted form counts: "167772161", "10.1" or "0x0a.0.0.1" are not what the panel writes
+            if (p.size != 4 || p.any { it.length > 3 }) return false
+            val o = p.map { it.toInt() }
+            if (o.any { it > 255 }) return false
+            return o[0] == 10 || o[0] == 127 || (o[0] == 172 && o[1] in 16..31) || (o[0] == 192 && o[1] == 168) ||
+                (o[0] == 169 && o[1] == 254) || (o[0] == 100 && o[1] in 64..127)
+        }
+        if (!h.all { it in 'a'..'z' || it in '0'..'9' || it == '-' || it == '.' }) return false
+        if (p.last().all { it in '0'..'9' } || p.last().startsWith("0x")) return false // numeric forms that are not dotted quads
+        return !h.contains('.') || h.endsWith(".local") || h.endsWith(".lan") || h.endsWith(".home.arpa")
+    }
+
     /** Beacon text: "PORUMBEL1 <id> <port>". Returns (id, port) or null. */
     fun parseBeacon(text: String): Pair<String, Int>? {
         val p = text.trim().split(' ')

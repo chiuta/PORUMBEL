@@ -10,4 +10,10 @@
     <string name="bad_link">Link di associazione non valido</string>
     <string name="start">Avvia</string>
     <string name="need_photos">Serve l\'accesso alle foto per inviarle</string>
+    <string name="pair_title">Associare il telefono a questo computer?</string>
+    <string name="pair_ask">Le nuove foto saranno inviate a %1$s.</string>
+    <string name="pair_auto">il computer trovato sulla tua rete Wi-Fi</string>
+    <string name="pair_remote">Attenzione: questo indirizzo non è nella tua rete locale. Continua solo se hai aperto il link dal tuo pannello PORUMBEL.</string>
+    <string name="pair_replace">Questo sostituisce l’associazione attuale.</string>
+    <string name="pair_yes">Associa</string>
 </resources>

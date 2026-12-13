@@ -10,4 +10,10 @@
     <string name="bad_link">Ligação de emparelhamento inválida</string>
     <string name="start">Iniciar</string>
     <string name="need_photos">É preciso acesso às fotos para as enviar</string>
+    <string name="pair_title">Emparelhar o telemóvel com este computador?</string>
+    <string name="pair_ask">As fotos novas serão enviadas para %1$s.</string>
+    <string name="pair_auto">o computador encontrado no seu Wi-Fi</string>
+    <string name="pair_remote">Atenção: este endereço não está na sua rede local. Continue apenas se abriu a ligação a partir do seu próprio painel PORUMBEL.</string>
+    <string name="pair_replace">Isto substitui o emparelhamento atual.</string>
+    <string name="pair_yes">Emparelhar</string>
 </resources>

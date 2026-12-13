@@ -10,4 +10,10 @@
     <string name="bad_link">Link de asociere invalid</string>
     <string name="start">Pornește</string>
     <string name="need_photos">Este nevoie de acces la poze pentru a le trimite</string>
+    <string name="pair_title">Asociezi telefonul cu acest calculator?</string>
+    <string name="pair_ask">Fotografiile noi vor fi trimise la %1$s.</string>
+    <string name="pair_auto">calculatorul găsit în rețeaua Wi-Fi</string>
+    <string name="pair_remote">Atenție: adresa nu este în rețeaua ta locală. Continuă doar dacă ai deschis linkul din propriul panou PORUMBEL.</string>
+    <string name="pair_replace">Aceasta înlocuiește asocierea actuală.</string>
+    <string name="pair_yes">Asociază</string>
 </resources>
