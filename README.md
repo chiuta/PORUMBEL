@@ -93,6 +93,10 @@ See [SECURITY.md](SECURITY.md) for the full list. In short:
 * ADB mode only reads the camera folder; `adb_delete` removes a photo from the phone only after the copy on the
   computer has the same size. Synced folders: symbolic links are not followed.
 
+### Why the Android app allows cleartext HTTP
+
+The Android app sets `usesCleartextTraffic="true"` on purpose. It uploads photos to the PORUMBEL server on your computer with plain `http://<computer-ip>:<port>` (see `android/app/src/main/java/ro/trom/porumbel/Net.kt`), and the computer's LAN address is not known in advance. Android network security configs cannot allow cleartext for an IP range, so a narrower rule is not possible without breaking this. The app contacts only the address from the pairing code. See the warning above about untrusted Wi-Fi.
+
 ## Build and test
 
 ```
