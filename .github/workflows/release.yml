@@ -107,7 +107,7 @@ jobs:
           d="porumbel-${TAG}-${{ matrix.name }}"
           "$d/${{ matrix.bin }}" --version
           "$d/${{ matrix.bin }}" --help > /dev/null
-      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.name }}
           path: |
@@ -173,7 +173,7 @@ jobs:
             echo "Check on a computer: \`apksigner verify --print-certs PORUMBEL-android.apk\`. The fingerprint must stay the same in every release; if it changes, the key changed."
           } > apk-cert.md
           cat apk-cert.md
-      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android
           path: |
