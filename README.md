@@ -126,3 +126,11 @@ Apache-2.0 — see [LICENSE](LICENSE). © 2026 Alexio.
 ## Automatic operation
 
 → [docs/AUTOMATION.en.md](docs/AUTOMATION.en.md)
+
+## Calitate și securitate
+
+Verificări rulate local (18 dec. 2026):
+
+- cargo fmt --check: ok; cargo clippy -D warnings: ok; cargo test: nerulat (depășire de timp în mediul de verificare).
+- `cargo audit`: nerulat (nu este instalat în mediul de verificare); dependențele sunt urmărite prin Dependabot.
+- Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
