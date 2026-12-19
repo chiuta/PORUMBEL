@@ -25,6 +25,15 @@ Il server usa HTTP semplice sulla rete locale; tutto richiede il token. Usate un
 
 Impostazioni complete, limiti e guide passo passo: [README.md](README.md) e [docs/SETUP.it.md](docs/SETUP.it.md) · [EN](docs/SETUP.md) · [RO](docs/SETUP.ro.md).
 
+<!-- fff:quality:start -->
+## Qualità e sicurezza
+
+- **Segnalazione delle vulnerabilità:** vedere `SECURITY.md`.
+- **Aggiornamenti delle dipendenze:** Dependabot è attivo (`.github/dependabot.yml`).
+
+I dettagli degli ultimi controlli (formattazione, linting, test, audit delle dipendenze) si trovano nel README principale.
+<!-- fff:quality:end -->
+
 ## Licenza
 
 Apache-2.0 — [LICENSE](LICENSE). © 2026 Alexio.

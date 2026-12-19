@@ -25,6 +25,15 @@ Le serveur parle en HTTP simple sur le réseau local ; tout exige le jeton. Util
 
 Réglages complets, limites et guides pas à pas : [README.md](README.md) et [docs/SETUP.fr.md](docs/SETUP.fr.md) · [EN](docs/SETUP.md) · [RO](docs/SETUP.ro.md).
 
+<!-- fff:quality:start -->
+## Qualité et sécurité
+
+- **Signalement des vulnérabilités :** voir `SECURITY.md`.
+- **Mises à jour des dépendances :** Dependabot est activé (`.github/dependabot.yml`).
+
+Le détail des derniers contrôles (formatage, linting, tests, audit des dépendances) figure dans le README principal.
+<!-- fff:quality:end -->
+
 ## Licence
 
 Apache-2.0 — [LICENSE](LICENSE). © 2026 Alexio.

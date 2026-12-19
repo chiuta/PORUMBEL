@@ -25,6 +25,15 @@ Der Server spricht einfaches HTTP im lokalen Netz; alles verlangt das Token. Nut
 
 Alle Einstellungen, Grenzen und Schritt-für-Schritt-Anleitungen: [README.md](README.md) und [docs/SETUP.de.md](docs/SETUP.de.md) · [EN](docs/SETUP.md) · [RO](docs/SETUP.ro.md).
 
+<!-- fff:quality:start -->
+## Qualität und Sicherheit
+
+- **Schwachstellen melden:** siehe `SECURITY.md`.
+- **Abhängigkeits-Updates:** Dependabot ist aktiviert (`.github/dependabot.yml`).
+
+Details zu den letzten Prüfungen (Formatierung, Linting, Tests, Abhängigkeitsprüfung) stehen in der Haupt-README.
+<!-- fff:quality:end -->
+
 ## Lizenz
 
 Apache-2.0 — [LICENSE](LICENSE). © 2026 Alexio.

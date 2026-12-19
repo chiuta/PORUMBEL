@@ -25,6 +25,15 @@ A szerver egyszerű HTTP-n beszél a helyi hálózaton; minden a tokent kéri. H
 
 Teljes beállítások, korlátok és lépésenkénti útmutatók: [README.md](README.md) és [docs/SETUP.hu.md](docs/SETUP.hu.md) · [EN](docs/SETUP.md) · [RO](docs/SETUP.ro.md).
 
+<!-- fff:quality:start -->
+## Minőség és biztonság
+
+- **Sebezhetőségek jelentése:** lásd a `SECURITY.md` fájlt.
+- **Függőségfrissítések:** a Dependabot be van kapcsolva (`.github/dependabot.yml`).
+
+A legutóbbi ellenőrzések (formázás, linting, tesztek, függőségi audit) részletei a fő README-ben találhatók.
+<!-- fff:quality:end -->
+
 ## Licenc
 
 Apache-2.0 — [LICENSE](LICENSE). © 2026 Alexio.

@@ -99,6 +99,15 @@ python3 tools/check-qr.py      # codul QR față de un cititor independent (pip 
 * `porumbel qr` desenează codul cu caractere-bloc; într-un terminal închis la culoare apare inversat și unele aplicații de scanare îl refuză — folosiți atunci imaginea QR din panou.
 * Panoul vorbește aceleași opt limbi ca LegatorOCR; ghidul de configurare pas cu pas există doar în română și engleză.
 
+<!-- fff:quality:start -->
+## Calitate și securitate
+
+- **Raportarea vulnerabilităților:** vezi `SECURITY.md`.
+- **Actualizări ale dependențelor:** Dependabot este activat (`.github/dependabot.yml`).
+
+Detaliile ultimelor verificări (formatare, linting, teste, audit al dependențelor) se găsesc în README-ul principal.
+<!-- fff:quality:end -->
+
 ## Licență
 
 Apache-2.0 — vezi [LICENSE](LICENSE). © 2026 Alexio.
