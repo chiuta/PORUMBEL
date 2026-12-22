@@ -73,7 +73,7 @@ jobs:
         run: |
           v=$(sed -n 's/^version *= *"\(.*\)"/\1/p' Cargo.toml | head -1)
           [ "v$v" = "$TAG" ] || { echo "Cargo.toml says $v but the tag is $TAG"; exit 1; }
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
         with:
           targets: ${{ matrix.target }}
       - name: Test
