@@ -6,7 +6,7 @@
 
 *Un piccione viaggiatore per le tue scansioni.*
 
-Porta automaticamente le foto scattate con **Open Camera** sul telefono in una cartella del computer, una sottocartella per sessione di scatto, e apre ogni sessione conclusa in **[LegatorOCR](https://github.com/chiuta/LegatorOCR)**. Un solo piccolo programma, **senza librerie esterne**, per Windows / macOS / Linux. Nessun account, nessun cloud.
+Porta automaticamente le foto scattate con **Open Camera** sul telefono in una cartella del computer, una sottocartella per sessione di scatto, e apre ogni sessione conclusa in **[LegatorOCR](https://github.com/chiuta/LegatorOCR)**. Un solo piccolo programma, **senza librerie esterne**, per Windows / macOS / Linux. Nessun account, nessun cloud. Per sapere se c’è una versione più recente, digitate `porumbel check-update`: è l’unico momento in cui PORUMBEL contatta internet (`api.github.com`, che vede il vostro indirizzo IP) e non scarica nulla.
 
 > **Attenzione: HTTP non cifrato.** La modalità Wi-Fi invia token e foto senza cifratura sulla rete locale. Usatela solo su una rete fidata, mai su Wi-Fi pubblico; altrimenti modalità ADB, cartella sincronizzata o `bind = 127.0.0.1`.
 

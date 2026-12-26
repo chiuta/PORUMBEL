@@ -6,7 +6,7 @@
 
 *Um pombo-correio para as suas digitalizações.*
 
-Leva automaticamente as fotos tiradas com o **Open Camera** no telemóvel para uma pasta do computador, uma subpasta por sessão de fotografia, e abre cada sessão concluída no **[LegatorOCR](https://github.com/chiuta/LegatorOCR)**. Um único programa pequeno, **sem bibliotecas externas**, para Windows / macOS / Linux. Sem conta, sem nuvem.
+Leva automaticamente as fotos tiradas com o **Open Camera** no telemóvel para uma pasta do computador, uma subpasta por sessão de fotografia, e abre cada sessão concluída no **[LegatorOCR](https://github.com/chiuta/LegatorOCR)**. Um único programa pequeno, **sem bibliotecas externas**, para Windows / macOS / Linux. Sem conta, sem nuvem. Para saber se há uma versão mais recente, escreva `porumbel check-update`: é o único momento em que o PORUMBEL contacta a internet (`api.github.com`, que vê o seu endereço IP) e nada é descarregado.
 
 > **Atenção: HTTP sem cifra.** O modo Wi-Fi envia o token e as fotos sem cifra pela rede local. Use-o apenas numa rede de confiança, nunca em Wi-Fi público; caso contrário, modo ADB, pasta sincronizada ou `bind = 127.0.0.1`.
 

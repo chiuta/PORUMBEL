@@ -11,7 +11,8 @@ computer **automatically**, one sub-folder per shooting session, and opens each 
 **[LegatorOCR](https://github.com/chiuta/LegatorOCR)** (split → deskew → crop → PDF with OCR).
 
 Single small program, **no third-party crates**, Windows / macOS / Linux. Trade-free: no account, no cloud,
-nothing leaves your network.
+nothing leaves your network — except when you type `porumbel check-update`, which asks
+`api.github.com` whether a newer version exists (GitHub then sees your IP address) and downloads nothing.
 
 ```
  phone (Open Camera)                       computer

@@ -75,6 +75,7 @@ pub enum Cmd {
     Doctor,
     Install,
     Uninstall,
+    CheckUpdate,
     Help,
     Version,
 }
@@ -355,6 +356,8 @@ USAGE
   porumbel doctor               check folder, port, adb, phone and LegatorOCR
   porumbel install              start PORUMBEL automatically when you log in
   porumbel uninstall            undo that
+  porumbel check-update         is there a newer version? Asks api.github.com (which sees your
+                                IP address), only when you type this; downloads nothing
 
 OPTIONS (same names as in the settings file)
   --config FILE        settings file            --inbox DIR      destination folder
@@ -437,6 +440,7 @@ pub fn apply_args(cfg: &mut Config, args: &[String]) -> Result<Cmd, String> {
                 "doctor" => cmd = Cmd::Doctor,
                 "install" => cmd = Cmd::Install,
                 "uninstall" => cmd = Cmd::Uninstall,
+                "check-update" => cmd = Cmd::CheckUpdate,
                 other => return Err(format!("unknown argument: {other}  (try --help)")),
             }
         }

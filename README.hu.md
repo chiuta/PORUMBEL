@@ -6,7 +6,7 @@
 
 *Postagalamb a szkenneléseihez.*
 
-Automatikusan átviszi a telefonon az **Open Camera** alkalmazással készült fotókat a számítógép egy mappájába, fényképezési munkamenetenként egy almappába, és minden lezárt munkamenetet megnyit a **[LegatorOCR](https://github.com/chiuta/LegatorOCR)**-ben. Egyetlen kis program, **külső könyvtárak nélkül**, Windowsra / macOS-re / Linuxra. Nincs fiók, nincs felhő.
+Automatikusan átviszi a telefonon az **Open Camera** alkalmazással készült fotókat a számítógép egy mappájába, fényképezési munkamenetenként egy almappába, és minden lezárt munkamenetet megnyit a **[LegatorOCR](https://github.com/chiuta/LegatorOCR)**-ben. Egyetlen kis program, **külső könyvtárak nélkül**, Windowsra / macOS-re / Linuxra. Nincs fiók, nincs felhő. Hogy van-e újabb verzió, azt a `porumbel check-update` mondja meg: csak ilyenkor lép ki a PORUMBEL az internetre (`api.github.com`, amely látja az IP-címét), és semmit sem tölt le.
 
 > **Figyelem: titkosítatlan HTTP.** A Wi-Fi mód a tokent és a fotókat titkosítatlanul küldi a helyi hálózaton. Csak megbízható hálózaton használja, soha nyilvános Wi-Fi-n; egyébként ADB mód, szinkronizált mappa vagy `bind = 127.0.0.1`.
 

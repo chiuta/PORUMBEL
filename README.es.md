@@ -6,7 +6,7 @@
 
 *Una paloma mensajera para sus escaneos.*
 
-Lleva automáticamente las fotos hechas con **Open Camera** en el teléfono a una carpeta del ordenador, una subcarpeta por sesión de fotografía, y abre cada sesión terminada en **[LegatorOCR](https://github.com/chiuta/LegatorOCR)**. Un solo programa pequeño, **sin bibliotecas externas**, para Windows / macOS / Linux. Sin cuenta, sin nube.
+Lleva automáticamente las fotos hechas con **Open Camera** en el teléfono a una carpeta del ordenador, una subcarpeta por sesión de fotografía, y abre cada sesión terminada en **[LegatorOCR](https://github.com/chiuta/LegatorOCR)**. Un solo programa pequeño, **sin bibliotecas externas**, para Windows / macOS / Linux. Sin cuenta, sin nube. Para saber si hay una versión más reciente, escriba `porumbel check-update`: es el único momento en que PORUMBEL sale a internet (`api.github.com`, que ve su dirección IP) y no descarga nada.
 
 > **Atención: HTTP sin cifrar.** El modo Wi-Fi envía el token y las fotos sin cifrar por la red local. Úselo solo en una red de confianza, nunca en Wi-Fi público; si no, modo ADB, carpeta sincronizada o `bind = 127.0.0.1`.
 

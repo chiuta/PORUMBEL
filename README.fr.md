@@ -6,7 +6,7 @@
 
 *Un pigeon voyageur pour vos scans.*
 
-Envoie automatiquement les photos prises avec **Open Camera** sur le téléphone vers un dossier de l'ordinateur, un sous-dossier par session de prise de vue, puis ouvre chaque session terminée dans **[LegatorOCR](https://github.com/chiuta/LegatorOCR)**. Un seul petit programme, **sans bibliothèque externe**, pour Windows / macOS / Linux. Aucun compte, aucun cloud.
+Envoie automatiquement les photos prises avec **Open Camera** sur le téléphone vers un dossier de l'ordinateur, un sous-dossier par session de prise de vue, puis ouvre chaque session terminée dans **[LegatorOCR](https://github.com/chiuta/LegatorOCR)**. Un seul petit programme, **sans bibliothèque externe**, pour Windows / macOS / Linux. Aucun compte, aucun cloud. Pour savoir s’il existe une version plus récente, tapez `porumbel check-update` : c’est le seul moment où PORUMBEL contacte internet (`api.github.com`, qui voit votre adresse IP), et rien n’est téléchargé.
 
 > **Attention : HTTP non chiffré.** Le mode Wi-Fi envoie le jeton et vos photos sans chiffrement sur le réseau local. Utilisez-le uniquement sur un réseau de confiance, jamais sur un Wi-Fi public ; sinon, mode ADB, dossier synchronisé ou `bind = 127.0.0.1`.
 

@@ -13,6 +13,7 @@ pub mod launch;
 pub mod notify;
 pub mod qr;
 pub mod server;
+pub mod update;
 pub mod util;
 pub mod watch;
 

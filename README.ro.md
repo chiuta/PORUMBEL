@@ -10,7 +10,8 @@ deschide fiecare sesiune încheiată în **[LegatorOCR](https://github.com/chiut
 (împărțire → îndreptare → tăiere → PDF cu OCR).
 
 Un singur program mic, **fără biblioteci externe**, pentru Windows / macOS / Linux. Fără cont, fără cloud,
-nimic nu iese din rețeaua ta.
+nimic nu iese din rețeaua ta — în afară de cazul în care scrii `porumbel check-update`, care întreabă
+`api.github.com` dacă există o versiune mai nouă (GitHub vede atunci adresa ta IP) și nu descarcă nimic.
 
 ```
  telefon (Open Camera)                      calculator

@@ -41,6 +41,13 @@ fn main() {
         println!("porumbel {}", env!("CARGO_PKG_VERSION"));
         return;
     }
+    // needs no settings file: it only asks GitHub, and only because this command was typed
+    if matches!(
+        config::apply_args(&mut Config::default(), &args),
+        Ok(Cmd::CheckUpdate)
+    ) {
+        std::process::exit(porumbel::update::run(env!("CARGO_PKG_VERSION")));
+    }
 
     match config::ensure_file(&path) {
         Ok(true) => eprintln!("porumbel: created settings file {}", path.display()),
