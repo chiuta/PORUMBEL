@@ -25,5 +25,4 @@ tag and the Release by itself (tags containing a dash are pre-releases). No loca
 
 Android signing: add the secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KS_PASS`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASS`
 (`keytool -genkeypair -keystore porumbel.jks -alias porumbel -keyalg RSA -keysize 4096 -validity 10000`, then
-`base64 -w0 porumbel.jks`). Without them the APK is signed with a temporary key, so a later version cannot be
-installed over it.
+`base64 -w0 porumbel.jks`). Without them the APK is built and tested with a temporary key, but it is not attached to the release.
